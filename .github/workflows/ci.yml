@@ -1,0 +1,65 @@
+name: Phase 2 CI (SQLFluff + Isolated Postgres + dbt Build)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-and-dbt-build:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: olist_ci_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U ci_user -d olist_ci_db"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USER: ci_user
+      DB_PASSWORD: ci_password
+      DB_NAME: olist_ci_db
+      DATA_DIR: ./ci_fixture
+      SUBSET_ORDER_LIMIT: 50
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Lint plain SQL files in sql/ with SQLFluff
+        run: uv run sqlfluff lint sql/
+
+      - name: Initialize isolated PostgreSQL schema
+        env:
+          PGPASSWORD: ci_password
+        run: psql -h localhost -U ci_user -d olist_ci_db -f sql/schema.sql
+
+      - name: Generate nonempty CI fixture and load via ingest.py
+        run: |
+          uv run python scripts/generate_ci_fixture.py
+          uv run python src/ingest.py
+          uv run python src/verify.py
+
+      - name: Validate dbt connection and run dbt build (models + tests)
+        run: |
+          uv run dbt debug --project-dir dbt --profiles-dir dbt
+          uv run dbt build --project-dir dbt --profiles-dir dbt

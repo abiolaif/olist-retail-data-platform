@@ -1,0 +1,105 @@
+version: 2
+
+models:
+  - name: fct_order_items
+    description: "Fact table at the order line-item grain (1 row per order_id + order_item_id). Prevents fan-out when joining product, seller, customer, and date dimensions."
+    columns:
+      - name: order_id
+        description: "Foreign key to parent order."
+        tests:
+          - not_null
+      - name: order_item_id
+        description: "Sequential item number within the order (1..N)."
+        tests:
+          - not_null
+      - name: product_id
+        description: "Foreign key to dim_products."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: seller_id
+        description: "Foreign key to dim_sellers."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_sellers')
+              field: seller_id
+      - name: customer_id
+        description: "Foreign key to dim_customers."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: order_purchase_date
+        description: "Foreign key to dim_date."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: order_status
+        description: "Normalized order lifecycle status."
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "created",
+                  "approved",
+                  "invoiced",
+                  "processing",
+                  "shipped",
+                  "delivered",
+                  "unavailable",
+                  "canceled",
+                ]
+      - name: item_price
+        description: "Line-item product price in BRL (excluding freight)."
+        tests:
+          - not_null
+      - name: freight_value
+        description: "Line-item shipping charge in BRL."
+        tests:
+          - not_null
+
+  - name: dim_products
+    description: "Product dimension with cleaned category names and computed package volume."
+    columns:
+      - name: product_id
+        description: "Primary key of the product dimension."
+        tests:
+          - unique
+          - not_null
+      - name: product_category_name
+        description: "Normalized category name (defaults to 'uncategorized')."
+        tests:
+          - not_null
+
+  - name: dim_sellers
+    description: "Seller dimension enriched with city and state from locations."
+    columns:
+      - name: seller_id
+        description: "Primary key of the seller dimension."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: "Customer token dimension enriched with location and repeat-buyer flag."
+    columns:
+      - name: customer_id
+        description: "Primary key of the customer dimension."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Calendar date dimension spanning the min and max purchase dates."
+    columns:
+      - name: date_day
+        description: "Primary key calendar date."
+        tests:
+          - unique
+          - not_null
