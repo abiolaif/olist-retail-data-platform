@@ -1,0 +1,21 @@
+version: 2
+
+sources:
+  - name: olist_raw
+    description: "Normalized 3NF Olist source tables loaded in Phase 1."
+    schema: public
+    tables:
+      - name: orders
+        description: "Order headers with lifecycle timestamps."
+      - name: order_items
+        description: "Order line items at (order_id, order_item_id) grain."
+      - name: products
+        description: "Product catalog attributes and dimensions."
+      - name: sellers
+        description: "Merchant records linked to Brazilian postal prefixes."
+      - name: customers
+        description: "Per-order customer tokens mapped to persistent accounts and locations."
+      - name: customer_accounts
+        description: "Persistent unique buyer identities."
+      - name: locations
+        description: "Canonical 5-digit Brazilian zip_code_prefix lookup."
