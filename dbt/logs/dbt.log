@@ -1,0 +1,792 @@
+[0m14:50:27.706005 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10be1ed10>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bde4fd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bec64d0>]}
+
+
+============================== 14:50:27.721223 | cfcdb64c-bdc7-4922-8a32-bb9562c8a217 ==============================
+[0m14:50:27.721223 [info ] [MainThread]: Running with dbt=1.12.7
+[0m14:50:27.721488 [debug] [MainThread]: running dbt with arguments {'maximum_seed_size_mib': '1', 'version_check': 'True', 'invocation_command': 'dbt debug --project-dir dbt --profiles-dir dbt', 'target_path': 'None', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'static_parser': 'True', 'no_print': 'None', 'profiles_dir': 'dbt', 'partial_parse': 'True', 'log_path': 'dbt/logs', 'log_format': 'default', 'use_experimental_parser': 'False', 'write_json': 'True', 'warn_error': 'None', 'indirect_selection': 'eager', 'debug': 'False', 'fail_fast': 'False', 'empty': 'None', 'send_anonymous_usage_stats': 'True', 'log_cache_events': 'False', 'quiet': 'False', 'introspect': 'True', 'hints_enabled': 'True', 'printer_width': '80', 'use_colors': 'True', 'cache_selected_only': 'False'}
+[0m14:50:27.749034 [info ] [MainThread]: dbt version: 1.12.7
+[0m14:50:27.749305 [info ] [MainThread]: python version: 3.11.15
+[0m14:50:27.749456 [info ] [MainThread]: python path: /Users/dev/Repositories/olist-commerce-analytics/.venv/bin/python3
+[0m14:50:27.749587 [info ] [MainThread]: os info: macOS-26.5.2-arm64-arm-64bit
+[0m14:50:27.781308 [info ] [MainThread]: Using profiles dir at dbt
+[0m14:50:27.781567 [info ] [MainThread]: Using profiles.yml file at dbt/profiles.yml
+[0m14:50:27.781693 [info ] [MainThread]: Using dbt_project.yml file at dbt/dbt_project.yml
+[0m14:50:27.782092 [info ] [MainThread]: adapter type: postgres
+[0m14:50:27.782297 [info ] [MainThread]: adapter version: 1.11.0
+[0m14:50:27.832374 [info ] [MainThread]: Configuration:
+[0m14:50:27.832870 [info ] [MainThread]:   profiles.yml file [[32mOK found and valid[0m]
+[0m14:50:27.833161 [info ] [MainThread]:   dbt_project.yml file [[32mOK found and valid[0m]
+[0m14:50:27.833419 [info ] [MainThread]: Required dependencies:
+[0m14:50:27.833787 [debug] [MainThread]: Executing "git --help"
+[0m14:50:27.852401 [debug] [MainThread]: STDOUT: "b"usage: git [-v | --version] [-h | --help] [-C <path>] [-c <name>=<value>]\n           [--exec-path[=<path>]] [--html-path] [--man-path] [--info-path]\n           [-p | --paginate | -P | --no-pager] [--no-replace-objects] [--no-lazy-fetch]\n           [--no-optional-locks] [--no-advice] [--bare] [--git-dir=<path>]\n           [--work-tree=<path>] [--namespace=<name>] [--config-env=<name>=<envvar>]\n           <command> [<args>]\n\nThese are common Git commands used in various situations:\n\nstart a working area (see also: git help tutorial)\n   clone      Clone a repository into a new directory\n   init       Create an empty Git repository or reinitialize an existing one\n\nwork on the current change (see also: git help everyday)\n   add        Add file contents to the index\n   mv         Move or rename a file, a directory, or a symlink\n   restore    Restore working tree files\n   rm         Remove files from the working tree and from the index\n\nexamine the history and state (see also: git help revisions)\n   bisect     Use binary search to find the commit that introduced a bug\n   diff       Show changes between commits, commit and working tree, etc\n   grep       Print lines matching a pattern\n   log        Show commit logs\n   show       Show various types of objects\n   status     Show the working tree status\n\ngrow, mark and tweak your common history\n   backfill   Download missing objects in a partial clone\n   branch     List, create, or delete branches\n   commit     Record changes to the repository\n   merge      Join two or more development histories together\n   rebase     Reapply commits on top of another base tip\n   reset      Reset current HEAD to the specified state\n   switch     Switch branches\n   tag        Create, list, delete or verify a tag object signed with GPG\n\ncollaborate (see also: git help workflows)\n   fetch      Download objects and refs from another repository\n   pull       Fetch from and integrate with another repository or a local branch\n   push       Update remote refs along with associated objects\n\n'git help -a' and 'git help -g' list available subcommands and some\nconcept guides. See 'git help <command>' or 'git help <concept>'\nto read about a specific subcommand or concept.\nSee 'git help git' for an overview of the system.\n""
+[0m14:50:27.852928 [debug] [MainThread]: STDERR: "b''"
+[0m14:50:27.853091 [info ] [MainThread]:  - git [[32mOK found[0m]
+
+[0m14:50:27.853245 [info ] [MainThread]: Connection:
+[0m14:50:27.853400 [info ] [MainThread]:   host: localhost
+[0m14:50:27.853517 [info ] [MainThread]:   port: 5432
+[0m14:50:27.853626 [info ] [MainThread]:   user: postgres
+[0m14:50:27.853736 [info ] [MainThread]:   database: olist_db
+[0m14:50:27.853840 [info ] [MainThread]:   schema: analytics
+[0m14:50:27.853944 [info ] [MainThread]:   connect_timeout: 10
+[0m14:50:27.854050 [info ] [MainThread]:   role: None
+[0m14:50:27.854158 [info ] [MainThread]:   search_path: None
+[0m14:50:27.854262 [info ] [MainThread]:   keepalives_idle: 0
+[0m14:50:27.854366 [info ] [MainThread]:   sslmode: None
+[0m14:50:27.854470 [info ] [MainThread]:   sslcert: None
+[0m14:50:27.854575 [info ] [MainThread]:   sslkey: None
+[0m14:50:27.854678 [info ] [MainThread]:   sslrootcert: None
+[0m14:50:27.854784 [info ] [MainThread]:   application_name: dbt
+[0m14:50:27.854886 [info ] [MainThread]:   autocommit: False
+[0m14:50:27.854988 [info ] [MainThread]:   retries: 1
+[0m14:50:27.855242 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m14:50:27.897400 [debug] [MainThread]: Acquiring new postgres connection 'debug'
+[0m14:50:27.931786 [debug] [MainThread]: Using postgres connection "debug"
+[0m14:50:27.931985 [debug] [MainThread]: On debug: select 1 as id
+[0m14:50:27.932111 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m14:50:27.962240 [debug] [MainThread]: SQL status: SELECT 1 in 0.030 seconds
+[0m14:50:27.962765 [debug] [MainThread]: On debug: Close
+[0m14:50:27.962984 [info ] [MainThread]:   Connection test: [[32mOK connection ok[0m]
+
+[0m14:50:27.963156 [info ] [MainThread]: [32mAll checks passed![0m
+[0m14:50:27.963488 [debug] [MainThread]: Resource report: {"command_name": "debug", "command_success": true, "command_wall_clock_time": 0.2999725, "process_in_blocks": "0", "process_kernel_time": 0.370233, "process_mem_max_rss": "177864704", "process_out_blocks": "0", "process_user_time": 1.445313}
+[0m14:50:27.963740 [debug] [MainThread]: Command `dbt debug` succeeded at 14:50:27.963693 after 0.30 seconds
+[0m14:50:27.963896 [debug] [MainThread]: Connection 'debug' was properly closed.
+[0m14:50:27.964043 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bec6510>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10bec5590>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10beb2b90>]}
+[0m14:50:27.964221 [debug] [MainThread]: Flushing usage events
+[0m14:50:28.197842 [debug] [MainThread]: An error was encountered while trying to flush usage events
+[0m14:50:38.119659 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'start', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c1018d0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c210dd0>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c2122d0>]}
+
+
+============================== 14:50:38.121673 | a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc ==============================
+[0m14:50:38.121673 [info ] [MainThread]: Running with dbt=1.12.7
+[0m14:50:38.121947 [debug] [MainThread]: running dbt with arguments {'version_check': 'True', 'log_format': 'default', 'profiles_dir': 'dbt', 'indirect_selection': 'eager', 'quiet': 'False', 'write_json': 'True', 'fail_fast': 'False', 'log_cache_events': 'False', 'cache_selected_only': 'False', 'static_parser': 'True', 'introspect': 'True', 'invocation_command': 'dbt run --project-dir dbt --profiles-dir dbt', 'log_path': 'dbt/logs', 'warn_error_options': 'WarnErrorOptionsV2(error=[], warn=[], silence=[])', 'maximum_seed_size_mib': '1', 'hints_enabled': 'True', 'empty': 'False', 'use_colors': 'True', 'warn_error': 'None', 'use_experimental_parser': 'False', 'send_anonymous_usage_stats': 'True', 'printer_width': '80', 'debug': 'False', 'target_path': 'None', 'partial_parse': 'True', 'no_print': 'None'}
+[0m14:50:38.190628 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'project_id', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10aeb59d0>]}
+[0m14:50:38.212074 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'adapter_info', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x109149a10>]}
+[0m14:50:38.212660 [info ] [MainThread]: Registered adapter: postgres=1.11.0
+[0m14:50:38.262101 [debug] [MainThread]: checksum: 92103363ca5a049cebb1d4555d95408f618d43988cad0974a6ccf098ae834f10, vars: {}, profile: olist_analytics, target: dev, version: 1.12.7
+[0m14:50:38.262499 [info ] [MainThread]: Unable to do partial parsing because saved manifest not found. Starting full parse.
+[0m14:50:38.262690 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'partial_parser', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c786bd0>]}
+[0m14:50:38.725355 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'load_project', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d2e8b50>]}
+[0m14:50:38.760884 [debug] [MainThread]: Wrote artifact WritableManifest to dbt/target/manifest.json
+[0m14:50:38.762568 [debug] [MainThread]: Wrote artifact SemanticManifest to dbt/target/semantic_manifest.json
+[0m14:50:38.783088 [debug] [MainThread]: Wrote artifact OsiDocument to dbt/target/osi_document.json
+[0m14:50:38.795803 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'resource_counts', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d50c110>]}
+[0m14:50:38.796048 [info ] [MainThread]: Found 10 models, 7 sources, 478 macros
+[0m14:50:38.796206 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d304b50>]}
+[0m14:50:38.797083 [info ] [MainThread]: 
+[0m14:50:38.797239 [info ] [MainThread]: Concurrency: 4 threads (target='dev')
+[0m14:50:38.797358 [info ] [MainThread]: 
+[0m14:50:38.797572 [debug] [MainThread]: Acquiring new postgres connection 'master'
+[0m14:50:38.799394 [debug] [ThreadPool]: Acquiring new postgres connection 'list_olist_db'
+[0m14:50:38.799632 [debug] [ThreadPool]: Acquiring new postgres connection 'list_olist_db'
+[0m14:50:38.826339 [debug] [ThreadPool]: Using postgres connection "list_olist_db"
+[0m14:50:38.826533 [debug] [ThreadPool]: Using postgres connection "list_olist_db"
+[0m14:50:38.826703 [debug] [ThreadPool]: On list_olist_db: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "connection_name": "list_olist_db"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m14:50:38.826845 [debug] [ThreadPool]: On list_olist_db: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "connection_name": "list_olist_db"} */
+
+    select distinct nspname from pg_namespace
+  
+[0m14:50:38.826978 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m14:50:38.827106 [debug] [ThreadPool]: Opening a new connection, currently in state init
+[0m14:50:38.863597 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.037 seconds
+[0m14:50:38.863819 [debug] [ThreadPool]: SQL status: SELECT 4 in 0.037 seconds
+[0m14:50:38.864360 [debug] [ThreadPool]: On list_olist_db: Close
+[0m14:50:38.864784 [debug] [ThreadPool]: On list_olist_db: Close
+[0m14:50:38.865243 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_olist_db, now create_olist_db_analytics_marts)
+[0m14:50:38.865435 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly list_olist_db, now create_olist_db_analytics_staging)
+[0m14:50:38.865625 [debug] [ThreadPool]: Creating schema "database: "olist_db"
+schema: "analytics_marts"
+"
+[0m14:50:38.865793 [debug] [ThreadPool]: Creating schema "database: "olist_db"
+schema: "analytics_staging"
+"
+[0m14:50:38.867550 [debug] [ThreadPool]: Using postgres connection "create_olist_db_analytics_marts"
+[0m14:50:38.868104 [debug] [ThreadPool]: Using postgres connection "create_olist_db_analytics_staging"
+[0m14:50:38.868236 [debug] [ThreadPool]: On create_olist_db_analytics_marts: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "connection_name": "create_olist_db_analytics_marts"} */
+create schema if not exists "analytics_marts"
+[0m14:50:38.868359 [debug] [ThreadPool]: On create_olist_db_analytics_staging: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "connection_name": "create_olist_db_analytics_staging"} */
+create schema if not exists "analytics_staging"
+[0m14:50:38.868470 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m14:50:38.868579 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m14:50:38.880107 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.012 seconds
+[0m14:50:38.880253 [debug] [ThreadPool]: SQL status: CREATE SCHEMA in 0.012 seconds
+[0m14:50:38.880602 [debug] [ThreadPool]: On create_olist_db_analytics_marts: COMMIT
+[0m14:50:38.880897 [debug] [ThreadPool]: On create_olist_db_analytics_staging: COMMIT
+[0m14:50:38.881029 [debug] [ThreadPool]: Using postgres connection "create_olist_db_analytics_marts"
+[0m14:50:38.881149 [debug] [ThreadPool]: Using postgres connection "create_olist_db_analytics_staging"
+[0m14:50:38.881265 [debug] [ThreadPool]: On create_olist_db_analytics_marts: COMMIT
+[0m14:50:38.881378 [debug] [ThreadPool]: On create_olist_db_analytics_staging: COMMIT
+[0m14:50:38.885479 [debug] [ThreadPool]: SQL status: COMMIT in 0.004 seconds
+[0m14:50:38.885608 [debug] [ThreadPool]: SQL status: COMMIT in 0.004 seconds
+[0m14:50:38.885743 [debug] [ThreadPool]: On create_olist_db_analytics_staging: Close
+[0m14:50:38.885864 [debug] [ThreadPool]: On create_olist_db_analytics_marts: Close
+[0m14:50:38.886754 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_olist_db_analytics_marts, now list_olist_db_analytics_marts)
+[0m14:50:38.886980 [debug] [ThreadPool]: Re-using an available connection from the pool (formerly create_olist_db_analytics_staging, now list_olist_db_analytics_staging)
+[0m14:50:38.888975 [debug] [ThreadPool]: Using postgres connection "list_olist_db_analytics_marts"
+[0m14:50:38.889799 [debug] [ThreadPool]: Using postgres connection "list_olist_db_analytics_staging"
+[0m14:50:38.889955 [debug] [ThreadPool]: On list_olist_db_analytics_marts: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "connection_name": "list_olist_db_analytics_marts"} */
+select
+      'olist_db' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics_marts'
+    union all
+    select
+      'olist_db' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics_marts'
+    union all
+    select
+      'olist_db' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics_marts'
+    union all
+    select distinct
+     'olist_db' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'analytics_marts'
+  
+[0m14:50:38.890121 [debug] [ThreadPool]: On list_olist_db_analytics_staging: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "connection_name": "list_olist_db_analytics_staging"} */
+select
+      'olist_db' as database,
+      tablename as name,
+      schemaname as schema,
+      'table' as type
+    from pg_tables
+    where schemaname ilike 'analytics_staging'
+    union all
+    select
+      'olist_db' as database,
+      viewname as name,
+      schemaname as schema,
+      'view' as type
+    from pg_views
+    where schemaname ilike 'analytics_staging'
+    union all
+    select
+      'olist_db' as database,
+      matviewname as name,
+      schemaname as schema,
+      'materialized_view' as type
+    from pg_matviews
+    where schemaname ilike 'analytics_staging'
+    union all
+    select distinct
+     'olist_db' as database,
+     proname as name,
+     ns.nspname as schema,
+     'function' as type
+    from pg_proc
+     join pg_namespace as ns on pronamespace = ns.oid
+    where ns.nspname ilike 'analytics_staging'
+  
+[0m14:50:38.890272 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m14:50:38.890392 [debug] [ThreadPool]: Opening a new connection, currently in state closed
+[0m14:50:38.905653 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.015 seconds
+[0m14:50:38.905832 [debug] [ThreadPool]: SQL status: SELECT 0 in 0.015 seconds
+[0m14:50:38.906333 [debug] [ThreadPool]: On list_olist_db_analytics_marts: ROLLBACK
+[0m14:50:38.906720 [debug] [ThreadPool]: On list_olist_db_analytics_staging: ROLLBACK
+[0m14:50:38.907112 [debug] [ThreadPool]: On list_olist_db_analytics_marts: Close
+[0m14:50:38.907236 [debug] [ThreadPool]: On list_olist_db_analytics_staging: Close
+[0m14:50:38.909000 [debug] [MainThread]: Using postgres connection "master"
+[0m14:50:38.909198 [debug] [MainThread]: On master: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "connection_name": "master"} */
+select distinct
+        dependent_namespace.nspname as dependent_schema,
+        dependent_class.relname as dependent_name,
+        referenced_namespace.nspname as referenced_schema,
+        referenced_class.relname as referenced_name
+
+    -- Query for views: views are entries in pg_class with an entry in pg_rewrite, but we avoid
+    -- a seq scan on pg_rewrite by leveraging the fact there is an "internal" row in pg_depend for
+    -- the view...
+    from pg_class as dependent_class
+    join pg_namespace as dependent_namespace on dependent_namespace.oid = dependent_class.relnamespace
+    join pg_depend as dependent_depend on dependent_depend.refobjid = dependent_class.oid
+        and dependent_depend.classid = 'pg_rewrite'::regclass
+        and dependent_depend.refclassid = 'pg_class'::regclass
+        and dependent_depend.deptype = 'i'
+
+    -- ... and via pg_depend (that has a row per column, hence the need for "distinct" above, and
+    -- making sure to exclude the internal row to avoid a view appearing to depend on itself)...
+    join pg_depend as joining_depend on joining_depend.objid = dependent_depend.objid
+        and joining_depend.classid = 'pg_rewrite'::regclass
+        and joining_depend.refclassid = 'pg_class'::regclass
+        and joining_depend.refobjid != dependent_depend.refobjid
+
+    -- ... we can find the tables they query from in pg_class, but excluding system tables. Note we
+    -- don't need need to exclude _dependent_ system tables, because they only query from other
+    -- system tables, and so are automatically excluded by excluding _referenced_ system tables
+    join pg_class as referenced_class on referenced_class.oid = joining_depend.refobjid
+    join pg_namespace as referenced_namespace on referenced_namespace.oid = referenced_class.relnamespace
+        and referenced_namespace.nspname != 'information_schema'
+        and referenced_namespace.nspname not like 'pg\_%'
+
+    order by
+        dependent_schema, dependent_name, referenced_schema, referenced_name;
+[0m14:50:38.909376 [debug] [MainThread]: Opening a new connection, currently in state init
+[0m14:50:38.919836 [debug] [MainThread]: SQL status: SELECT 0 in 0.010 seconds
+[0m14:50:38.920310 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'runnable_timing', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d366590>]}
+[0m14:50:38.920526 [debug] [MainThread]: On master: ROLLBACK
+[0m14:50:38.920865 [debug] [MainThread]: On master: COMMIT
+[0m14:50:38.920992 [debug] [MainThread]: Using postgres connection "master"
+[0m14:50:38.921109 [debug] [MainThread]: On master: COMMIT
+[0m14:50:38.921621 [debug] [MainThread]: SQL status: COMMIT in 0.000 seconds
+[0m14:50:38.921747 [debug] [MainThread]: On master: Close
+[0m14:50:38.924204 [debug] [Thread-1 (]: Began running node model.olist_analytics.stg_customers
+[0m14:50:38.924398 [debug] [Thread-2 (]: Began running node model.olist_analytics.stg_order_items
+[0m14:50:38.924568 [debug] [Thread-3 (]: Began running node model.olist_analytics.stg_orders
+[0m14:50:38.924947 [debug] [Thread-4 (]: Began running node model.olist_analytics.stg_products
+[0m14:50:38.924802 [info ] [Thread-1 (]: 1 of 10 START sql view model analytics_staging.stg_customers ................... [RUN]
+[0m14:50:38.925197 [info ] [Thread-2 (]: 2 of 10 START sql view model analytics_staging.stg_order_items ................. [RUN]
+[0m14:50:38.925415 [info ] [Thread-3 (]: 3 of 10 START sql view model analytics_staging.stg_orders ...................... [RUN]
+[0m14:50:38.925628 [info ] [Thread-4 (]: 4 of 10 START sql view model analytics_staging.stg_products .................... [RUN]
+[0m14:50:38.925841 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly list_olist_db_analytics_marts, now model.olist_analytics.stg_customers)
+[0m14:50:38.926033 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly list_olist_db_analytics_staging, now model.olist_analytics.stg_order_items)
+[0m14:50:38.926244 [debug] [Thread-3 (]: Acquiring new postgres connection 'model.olist_analytics.stg_orders'
+[0m14:50:38.926445 [debug] [Thread-4 (]: Acquiring new postgres connection 'model.olist_analytics.stg_products'
+[0m14:50:38.926607 [debug] [Thread-1 (]: Began compiling node model.olist_analytics.stg_customers
+[0m14:50:38.926765 [debug] [Thread-2 (]: Began compiling node model.olist_analytics.stg_order_items
+[0m14:50:38.926914 [debug] [Thread-3 (]: Began compiling node model.olist_analytics.stg_orders
+[0m14:50:38.927053 [debug] [Thread-4 (]: Began compiling node model.olist_analytics.stg_products
+[0m14:50:38.929771 [debug] [Thread-1 (]: Writing injected SQL for node "model.olist_analytics.stg_customers"
+[0m14:50:38.930664 [debug] [Thread-2 (]: Writing injected SQL for node "model.olist_analytics.stg_order_items"
+[0m14:50:38.931397 [debug] [Thread-3 (]: Writing injected SQL for node "model.olist_analytics.stg_orders"
+[0m14:50:38.932064 [debug] [Thread-4 (]: Writing injected SQL for node "model.olist_analytics.stg_products"
+[0m14:50:38.932779 [debug] [Thread-2 (]: Began executing node model.olist_analytics.stg_order_items
+[0m14:50:38.933010 [debug] [Thread-1 (]: Began executing node model.olist_analytics.stg_customers
+[0m14:50:38.933161 [debug] [Thread-3 (]: Began executing node model.olist_analytics.stg_orders
+[0m14:50:38.939296 [debug] [Thread-4 (]: Began executing node model.olist_analytics.stg_products
+[0m14:50:38.945798 [debug] [Thread-2 (]: Writing runtime sql for node "model.olist_analytics.stg_order_items"
+[0m14:50:38.947052 [debug] [Thread-1 (]: Writing runtime sql for node "model.olist_analytics.stg_customers"
+[0m14:50:38.948128 [debug] [Thread-3 (]: Writing runtime sql for node "model.olist_analytics.stg_orders"
+[0m14:50:38.949276 [debug] [Thread-4 (]: Writing runtime sql for node "model.olist_analytics.stg_products"
+[0m14:50:38.949881 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.stg_orders"
+[0m14:50:38.950065 [debug] [Thread-1 (]: Using postgres connection "model.olist_analytics.stg_customers"
+[0m14:50:38.950219 [debug] [Thread-2 (]: Using postgres connection "model.olist_analytics.stg_order_items"
+[0m14:50:38.950377 [debug] [Thread-3 (]: On model.olist_analytics.stg_orders: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_orders"} */
+
+  create view "olist_db"."analytics_staging"."stg_orders__dbt_tmp"
+    
+    
+  as (
+    SELECT
+    order_id,
+    customer_id,
+    LOWER(TRIM(order_status)) AS order_status,
+    order_purchase_timestamp,
+    DATE_TRUNC('month', order_purchase_timestamp)::DATE AS order_purchase_month,
+    order_purchase_timestamp::DATE AS order_purchase_date,
+    order_approved_at,
+    order_delivered_carrier_date,
+    order_delivered_customer_date,
+    order_estimated_delivery_date,
+    CASE
+        WHEN order_delivered_customer_date IS NOT NULL
+         AND order_delivered_customer_date >= order_purchase_timestamp
+        THEN ROUND(
+            EXTRACT(EPOCH FROM (order_delivered_customer_date - order_purchase_timestamp)) / 86400.0,
+            2
+        )
+        ELSE NULL
+    END AS actual_delivery_days,
+    CASE
+        WHEN order_delivered_customer_date IS NOT NULL
+        THEN (order_delivered_customer_date::DATE <= order_estimated_delivery_date::DATE)
+        ELSE NULL
+    END AS is_delivered_on_time
+FROM "olist_db"."public"."orders"
+  );
+[0m14:50:38.950529 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.stg_products"
+[0m14:50:38.950666 [debug] [Thread-1 (]: On model.olist_analytics.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_customers"} */
+
+  create view "olist_db"."analytics_staging"."stg_customers__dbt_tmp"
+    
+    
+  as (
+    SELECT
+    c.customer_id,
+    c.customer_unique_id,
+    c.zip_code_prefix AS customer_zip_code_prefix,
+    l.city AS customer_city,
+    l.state AS customer_state
+FROM "olist_db"."public"."customers" AS c
+INNER JOIN "olist_db"."public"."locations" AS l
+    ON c.zip_code_prefix = l.zip_code_prefix
+  );
+[0m14:50:38.950813 [debug] [Thread-2 (]: On model.olist_analytics.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_order_items"} */
+
+  create view "olist_db"."analytics_staging"."stg_order_items__dbt_tmp"
+    
+    
+  as (
+    SELECT
+    order_id,
+    order_item_id,
+    product_id,
+    seller_id,
+    shipping_limit_date,
+    price::NUMERIC(10, 2) AS item_price,
+    freight_value::NUMERIC(10, 2) AS freight_value,
+    (price + freight_value)::NUMERIC(10, 2) AS total_item_amount
+FROM "olist_db"."public"."order_items"
+  );
+[0m14:50:38.950945 [debug] [Thread-3 (]: Opening a new connection, currently in state init
+[0m14:50:38.951086 [debug] [Thread-4 (]: On model.olist_analytics.stg_products: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_products"} */
+
+  create view "olist_db"."analytics_staging"."stg_products__dbt_tmp"
+    
+    
+  as (
+    SELECT
+    product_id,
+    COALESCE(NULLIF(TRIM(product_category_name), ''), 'uncategorized') AS product_category_name,
+    product_name_length,
+    product_description_length,
+    product_photos_qty,
+    product_weight_g,
+    product_length_cm,
+    product_height_cm,
+    product_width_cm,
+    CASE
+        WHEN product_length_cm IS NOT NULL
+         AND product_height_cm IS NOT NULL
+         AND product_width_cm IS NOT NULL
+        THEN (product_length_cm * product_height_cm * product_width_cm)
+        ELSE NULL
+    END AS product_volume_cm3
+FROM "olist_db"."public"."products"
+  );
+[0m14:50:38.951222 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:50:38.951348 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m14:50:38.951566 [debug] [Thread-4 (]: Opening a new connection, currently in state init
+[0m14:50:38.966513 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.015 seconds
+[0m14:50:38.966723 [debug] [Thread-2 (]: SQL status: CREATE VIEW in 0.015 seconds
+[0m14:50:38.966885 [debug] [Thread-3 (]: SQL status: CREATE VIEW in 0.016 seconds
+[0m14:50:38.967045 [debug] [Thread-1 (]: SQL status: CREATE VIEW in 0.016 seconds
+[0m14:50:38.969287 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.stg_products"
+[0m14:50:38.970133 [debug] [Thread-2 (]: Using postgres connection "model.olist_analytics.stg_order_items"
+[0m14:50:38.970832 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.stg_orders"
+[0m14:50:38.971551 [debug] [Thread-1 (]: Using postgres connection "model.olist_analytics.stg_customers"
+[0m14:50:38.971707 [debug] [Thread-4 (]: On model.olist_analytics.stg_products: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_products"} */
+alter table "olist_db"."analytics_staging"."stg_products__dbt_tmp" rename to "stg_products"
+[0m14:50:38.971867 [debug] [Thread-2 (]: On model.olist_analytics.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_order_items"} */
+alter table "olist_db"."analytics_staging"."stg_order_items__dbt_tmp" rename to "stg_order_items"
+[0m14:50:38.972013 [debug] [Thread-3 (]: On model.olist_analytics.stg_orders: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_orders"} */
+alter table "olist_db"."analytics_staging"."stg_orders__dbt_tmp" rename to "stg_orders"
+[0m14:50:38.972160 [debug] [Thread-1 (]: On model.olist_analytics.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_customers"} */
+alter table "olist_db"."analytics_staging"."stg_customers__dbt_tmp" rename to "stg_customers"
+[0m14:50:38.972764 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m14:50:38.972898 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m14:50:38.973032 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m14:50:38.973158 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m14:50:38.979138 [debug] [Thread-3 (]: On model.olist_analytics.stg_orders: COMMIT
+[0m14:50:38.979768 [debug] [Thread-1 (]: On model.olist_analytics.stg_customers: COMMIT
+[0m14:50:38.980326 [debug] [Thread-4 (]: On model.olist_analytics.stg_products: COMMIT
+[0m14:50:38.980924 [debug] [Thread-2 (]: On model.olist_analytics.stg_order_items: COMMIT
+[0m14:50:38.981074 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.stg_orders"
+[0m14:50:38.981216 [debug] [Thread-1 (]: Using postgres connection "model.olist_analytics.stg_customers"
+[0m14:50:38.981391 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.stg_products"
+[0m14:50:38.981525 [debug] [Thread-2 (]: Using postgres connection "model.olist_analytics.stg_order_items"
+[0m14:50:38.981657 [debug] [Thread-3 (]: On model.olist_analytics.stg_orders: COMMIT
+[0m14:50:38.981782 [debug] [Thread-1 (]: On model.olist_analytics.stg_customers: COMMIT
+[0m14:50:38.981944 [debug] [Thread-4 (]: On model.olist_analytics.stg_products: COMMIT
+[0m14:50:38.982087 [debug] [Thread-2 (]: On model.olist_analytics.stg_order_items: COMMIT
+[0m14:50:38.982970 [debug] [Thread-4 (]: SQL status: COMMIT in 0.001 seconds
+[0m14:50:38.985079 [debug] [Thread-4 (]: Applying DROP to: "olist_db"."analytics_staging"."stg_products__dbt_backup"
+[0m14:50:38.985228 [debug] [Thread-3 (]: SQL status: COMMIT in 0.003 seconds
+[0m14:50:38.985366 [debug] [Thread-1 (]: SQL status: COMMIT in 0.003 seconds
+[0m14:50:38.985497 [debug] [Thread-2 (]: SQL status: COMMIT in 0.003 seconds
+[0m14:50:38.987258 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.stg_products"
+[0m14:50:38.987825 [debug] [Thread-3 (]: Applying DROP to: "olist_db"."analytics_staging"."stg_orders__dbt_backup"
+[0m14:50:38.988384 [debug] [Thread-1 (]: Applying DROP to: "olist_db"."analytics_staging"."stg_customers__dbt_backup"
+[0m14:50:38.989336 [debug] [Thread-2 (]: Applying DROP to: "olist_db"."analytics_staging"."stg_order_items__dbt_backup"
+[0m14:50:38.989477 [debug] [Thread-4 (]: On model.olist_analytics.stg_products: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_products"} */
+drop view if exists "olist_db"."analytics_staging"."stg_products__dbt_backup" cascade
+[0m14:50:38.989806 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.stg_orders"
+[0m14:50:38.990121 [debug] [Thread-1 (]: Using postgres connection "model.olist_analytics.stg_customers"
+[0m14:50:38.990427 [debug] [Thread-2 (]: Using postgres connection "model.olist_analytics.stg_order_items"
+[0m14:50:38.990593 [debug] [Thread-3 (]: On model.olist_analytics.stg_orders: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_orders"} */
+drop view if exists "olist_db"."analytics_staging"."stg_orders__dbt_backup" cascade
+[0m14:50:38.990771 [debug] [Thread-1 (]: On model.olist_analytics.stg_customers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_customers"} */
+drop view if exists "olist_db"."analytics_staging"."stg_customers__dbt_backup" cascade
+[0m14:50:38.990929 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.000 seconds
+[0m14:50:38.991069 [debug] [Thread-2 (]: On model.olist_analytics.stg_order_items: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_order_items"} */
+drop view if exists "olist_db"."analytics_staging"."stg_order_items__dbt_backup" cascade
+[0m14:50:38.991998 [debug] [Thread-4 (]: On model.olist_analytics.stg_products: Close
+[0m14:50:38.992153 [debug] [Thread-1 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m14:50:38.992284 [debug] [Thread-3 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m14:50:38.992802 [debug] [Thread-1 (]: On model.olist_analytics.stg_customers: Close
+[0m14:50:38.993454 [debug] [Thread-2 (]: SQL status: DROP VIEW in 0.001 seconds
+[0m14:50:38.993941 [debug] [Thread-3 (]: On model.olist_analytics.stg_orders: Close
+[0m14:50:38.994541 [debug] [Thread-2 (]: On model.olist_analytics.stg_order_items: Close
+[0m14:50:38.995141 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10da49fd0>]}
+[0m14:50:38.995410 [info ] [Thread-4 (]: 4 of 10 OK created sql view model analytics_staging.stg_products ............... [[32mCREATE VIEW[0m in 0.07s]
+[0m14:50:38.995698 [debug] [Thread-4 (]: Finished running node model.olist_analytics.stg_products
+[0m14:50:38.995887 [debug] [Thread-4 (]: Began running node model.olist_analytics.stg_sellers
+[0m14:50:38.996026 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d8c3cd0>]}
+[0m14:50:38.996207 [info ] [Thread-4 (]: 5 of 10 START sql view model analytics_staging.stg_sellers ..................... [RUN]
+[0m14:50:38.996536 [info ] [Thread-1 (]: 1 of 10 OK created sql view model analytics_staging.stg_customers .............. [[32mCREATE VIEW[0m in 0.07s]
+[0m14:50:38.996692 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d918e50>]}
+[0m14:50:38.996829 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d366950>]}
+[0m14:50:38.996993 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.olist_analytics.stg_products, now model.olist_analytics.stg_sellers)
+[0m14:50:38.997174 [debug] [Thread-1 (]: Finished running node model.olist_analytics.stg_customers
+[0m14:50:38.997371 [info ] [Thread-2 (]: 2 of 10 OK created sql view model analytics_staging.stg_order_items ............ [[32mCREATE VIEW[0m in 0.07s]
+[0m14:50:38.997580 [info ] [Thread-3 (]: 3 of 10 OK created sql view model analytics_staging.stg_orders ................. [[32mCREATE VIEW[0m in 0.07s]
+[0m14:50:38.997729 [debug] [Thread-4 (]: Began compiling node model.olist_analytics.stg_sellers
+[0m14:50:38.997871 [debug] [Thread-1 (]: Began running node model.olist_analytics.dim_products
+[0m14:50:38.998109 [debug] [Thread-2 (]: Finished running node model.olist_analytics.stg_order_items
+[0m14:50:38.998278 [debug] [Thread-3 (]: Finished running node model.olist_analytics.stg_orders
+[0m14:50:38.999101 [debug] [Thread-4 (]: Writing injected SQL for node "model.olist_analytics.stg_sellers"
+[0m14:50:38.999279 [info ] [Thread-1 (]: 6 of 10 START sql table model analytics_marts.dim_products ..................... [RUN]
+[0m14:50:38.999454 [debug] [Thread-2 (]: Began running node model.olist_analytics.dim_customers
+[0m14:50:38.999706 [debug] [Thread-3 (]: Began running node model.olist_analytics.dim_date
+[0m14:50:38.999907 [debug] [Thread-1 (]: Re-using an available connection from the pool (formerly model.olist_analytics.stg_customers, now model.olist_analytics.dim_products)
+[0m14:50:39.000116 [info ] [Thread-2 (]: 7 of 10 START sql table model analytics_marts.dim_customers .................... [RUN]
+[0m14:50:39.000436 [debug] [Thread-4 (]: Began executing node model.olist_analytics.stg_sellers
+[0m14:50:39.000314 [info ] [Thread-3 (]: 8 of 10 START sql table model analytics_marts.dim_date ......................... [RUN]
+[0m14:50:39.000625 [debug] [Thread-1 (]: Began compiling node model.olist_analytics.dim_products
+[0m14:50:39.000783 [debug] [Thread-2 (]: Re-using an available connection from the pool (formerly model.olist_analytics.stg_order_items, now model.olist_analytics.dim_customers)
+[0m14:50:39.002302 [debug] [Thread-4 (]: Writing runtime sql for node "model.olist_analytics.stg_sellers"
+[0m14:50:39.002506 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.olist_analytics.stg_orders, now model.olist_analytics.dim_date)
+[0m14:50:39.003197 [debug] [Thread-1 (]: Writing injected SQL for node "model.olist_analytics.dim_products"
+[0m14:50:39.003438 [debug] [Thread-2 (]: Began compiling node model.olist_analytics.dim_customers
+[0m14:50:39.003856 [debug] [Thread-3 (]: Began compiling node model.olist_analytics.dim_date
+[0m14:50:39.004929 [debug] [Thread-2 (]: Writing injected SQL for node "model.olist_analytics.dim_customers"
+[0m14:50:39.005128 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.stg_sellers"
+[0m14:50:39.005781 [debug] [Thread-3 (]: Writing injected SQL for node "model.olist_analytics.dim_date"
+[0m14:50:39.005981 [debug] [Thread-4 (]: On model.olist_analytics.stg_sellers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_sellers"} */
+
+  create view "olist_db"."analytics_staging"."stg_sellers__dbt_tmp"
+    
+    
+  as (
+    SELECT
+    s.seller_id,
+    s.zip_code_prefix AS seller_zip_code_prefix,
+    l.city AS seller_city,
+    l.state AS seller_state
+FROM "olist_db"."public"."sellers" AS s
+INNER JOIN "olist_db"."public"."locations" AS l
+    ON s.zip_code_prefix = l.zip_code_prefix
+  );
+[0m14:50:39.006227 [debug] [Thread-2 (]: Began executing node model.olist_analytics.dim_customers
+[0m14:50:39.006365 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m14:50:39.006507 [debug] [Thread-1 (]: Began executing node model.olist_analytics.dim_products
+[0m14:50:39.014309 [debug] [Thread-2 (]: Writing runtime sql for node "model.olist_analytics.dim_customers"
+[0m14:50:39.014489 [debug] [Thread-3 (]: Began executing node model.olist_analytics.dim_date
+[0m14:50:39.015715 [debug] [Thread-1 (]: Writing runtime sql for node "model.olist_analytics.dim_products"
+[0m14:50:39.017011 [debug] [Thread-3 (]: Writing runtime sql for node "model.olist_analytics.dim_date"
+[0m14:50:39.017423 [debug] [Thread-2 (]: Using postgres connection "model.olist_analytics.dim_customers"
+[0m14:50:39.017613 [debug] [Thread-1 (]: Using postgres connection "model.olist_analytics.dim_products"
+[0m14:50:39.017805 [debug] [Thread-2 (]: On model.olist_analytics.dim_customers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_customers"} */
+
+  
+    
+
+  create  table "olist_db"."analytics_marts"."dim_customers__dbt_tmp"
+  
+  
+    as
+  
+  (
+    WITH account_stats AS (
+    SELECT
+        customer_unique_id,
+        COUNT(DISTINCT customer_id) AS total_orders_in_subset
+    FROM "olist_db"."analytics_staging"."stg_customers"
+    GROUP BY customer_unique_id
+)
+SELECT
+    c.customer_id,
+    c.customer_unique_id,
+    c.customer_zip_code_prefix,
+    c.customer_city,
+    c.customer_state,
+    (a.total_orders_in_subset > 1) AS is_repeat_buyer
+FROM "olist_db"."analytics_staging"."stg_customers" AS c
+INNER JOIN account_stats AS a
+    ON c.customer_unique_id = a.customer_unique_id
+  );
+  
+[0m14:50:39.018001 [debug] [Thread-1 (]: On model.olist_analytics.dim_products: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_products"} */
+
+  
+    
+
+  create  table "olist_db"."analytics_marts"."dim_products__dbt_tmp"
+  
+  
+    as
+  
+  (
+    SELECT
+    product_id,
+    product_category_name,
+    product_name_length,
+    product_description_length,
+    product_photos_qty,
+    product_weight_g,
+    product_length_cm,
+    product_height_cm,
+    product_width_cm,
+    product_volume_cm3
+FROM "olist_db"."analytics_staging"."stg_products"
+  );
+  
+[0m14:50:39.018155 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.dim_date"
+[0m14:50:39.018305 [debug] [Thread-2 (]: Opening a new connection, currently in state closed
+[0m14:50:39.018449 [debug] [Thread-1 (]: Opening a new connection, currently in state closed
+[0m14:50:39.018621 [debug] [Thread-3 (]: On model.olist_analytics.dim_date: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_date"} */
+
+  
+    
+
+  create  table "olist_db"."analytics_marts"."dim_date__dbt_tmp"
+  
+  
+    as
+  
+  (
+    WITH bounds AS (
+    SELECT
+        MIN(order_purchase_date) AS min_date,
+        MAX(order_purchase_date) AS max_date
+    FROM "olist_db"."analytics_staging"."stg_orders"
+),
+spine AS (
+    SELECT GENERATE_SERIES(min_date, max_date, INTERVAL '1 day')::DATE AS date_day
+    FROM bounds
+)
+SELECT
+    date_day,
+    EXTRACT(YEAR FROM date_day)::INT AS year_num,
+    EXTRACT(QUARTER FROM date_day)::INT AS quarter_num,
+    EXTRACT(MONTH FROM date_day)::INT AS month_num,
+    TO_CHAR(date_day, 'YYYY-MM') AS year_month,
+    TO_CHAR(date_day, 'Month') AS month_name,
+    EXTRACT(ISODOW FROM date_day)::INT AS day_of_week,
+    (EXTRACT(ISODOW FROM date_day) IN (6, 7)) AS is_weekend
+FROM spine
+  );
+  
+[0m14:50:39.018890 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m14:50:39.023139 [debug] [Thread-4 (]: SQL status: CREATE VIEW in 0.017 seconds
+[0m14:50:39.024241 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.stg_sellers"
+[0m14:50:39.024403 [debug] [Thread-4 (]: On model.olist_analytics.stg_sellers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_sellers"} */
+alter table "olist_db"."analytics_staging"."stg_sellers__dbt_tmp" rename to "stg_sellers"
+[0m14:50:39.025051 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m14:50:39.025714 [debug] [Thread-4 (]: On model.olist_analytics.stg_sellers: COMMIT
+[0m14:50:39.025930 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.stg_sellers"
+[0m14:50:39.026066 [debug] [Thread-4 (]: On model.olist_analytics.stg_sellers: COMMIT
+[0m14:50:39.026775 [debug] [Thread-4 (]: SQL status: COMMIT in 0.001 seconds
+[0m14:50:39.027412 [debug] [Thread-4 (]: Applying DROP to: "olist_db"."analytics_staging"."stg_sellers__dbt_backup"
+[0m14:50:39.027747 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.stg_sellers"
+[0m14:50:39.027904 [debug] [Thread-4 (]: On model.olist_analytics.stg_sellers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.stg_sellers"} */
+drop view if exists "olist_db"."analytics_staging"."stg_sellers__dbt_backup" cascade
+[0m14:50:39.028482 [debug] [Thread-4 (]: SQL status: DROP VIEW in 0.000 seconds
+[0m14:50:39.029006 [debug] [Thread-4 (]: On model.olist_analytics.stg_sellers: Close
+[0m14:50:39.029333 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d8e1450>]}
+[0m14:50:39.029675 [info ] [Thread-4 (]: 5 of 10 OK created sql view model analytics_staging.stg_sellers ................ [[32mCREATE VIEW[0m in 0.03s]
+[0m14:50:39.030151 [debug] [Thread-4 (]: Finished running node model.olist_analytics.stg_sellers
+[0m14:50:39.030329 [debug] [Thread-4 (]: Began running node model.olist_analytics.fct_order_items
+[0m14:50:39.030756 [info ] [Thread-4 (]: 9 of 10 START sql table model analytics_marts.fct_order_items .................. [RUN]
+[0m14:50:39.031049 [debug] [Thread-4 (]: Re-using an available connection from the pool (formerly model.olist_analytics.stg_sellers, now model.olist_analytics.fct_order_items)
+[0m14:50:39.031380 [debug] [Thread-4 (]: Began compiling node model.olist_analytics.fct_order_items
+[0m14:50:39.032369 [debug] [Thread-4 (]: Writing injected SQL for node "model.olist_analytics.fct_order_items"
+[0m14:50:39.032546 [debug] [Thread-3 (]: SQL status: SELECT 256 in 0.014 seconds
+[0m14:50:39.032688 [debug] [Thread-1 (]: SQL status: SELECT 5253 in 0.014 seconds
+[0m14:50:39.035037 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.dim_date"
+[0m14:50:39.035870 [debug] [Thread-1 (]: Using postgres connection "model.olist_analytics.dim_products"
+[0m14:50:39.036031 [debug] [Thread-3 (]: On model.olist_analytics.dim_date: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_date"} */
+alter table "olist_db"."analytics_marts"."dim_date__dbt_tmp" rename to "dim_date"
+[0m14:50:39.036197 [debug] [Thread-1 (]: On model.olist_analytics.dim_products: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_products"} */
+alter table "olist_db"."analytics_marts"."dim_products__dbt_tmp" rename to "dim_products"
+[0m14:50:39.036343 [debug] [Thread-4 (]: Began executing node model.olist_analytics.fct_order_items
+[0m14:50:39.037748 [debug] [Thread-4 (]: Writing runtime sql for node "model.olist_analytics.fct_order_items"
+[0m14:50:39.037903 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m14:50:39.038040 [debug] [Thread-1 (]: SQL status: ALTER TABLE in 0.002 seconds
+[0m14:50:39.038982 [debug] [Thread-3 (]: On model.olist_analytics.dim_date: COMMIT
+[0m14:50:39.039638 [debug] [Thread-1 (]: On model.olist_analytics.dim_products: COMMIT
+[0m14:50:39.039799 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.dim_date"
+[0m14:50:39.039960 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.fct_order_items"
+[0m14:50:39.040107 [debug] [Thread-1 (]: Using postgres connection "model.olist_analytics.dim_products"
+[0m14:50:39.040246 [debug] [Thread-3 (]: On model.olist_analytics.dim_date: COMMIT
+[0m14:50:39.040401 [debug] [Thread-4 (]: On model.olist_analytics.fct_order_items: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.fct_order_items"} */
+
+  
+    
+
+  create  table "olist_db"."analytics_marts"."fct_order_items__dbt_tmp"
+  
+  
+    as
+  
+  (
+    SELECT
+    oi.order_id,
+    oi.order_item_id,
+    o.customer_id,
+    oi.product_id,
+    oi.seller_id,
+    o.order_purchase_date,
+    o.order_purchase_month,
+    o.order_purchase_timestamp,
+    o.order_status,
+    oi.shipping_limit_date,
+    oi.item_price,
+    oi.freight_value,
+    oi.total_item_amount,
+    o.actual_delivery_days,
+    o.is_delivered_on_time
+FROM "olist_db"."analytics_staging"."stg_order_items" AS oi
+INNER JOIN "olist_db"."analytics_staging"."stg_orders" AS o
+    ON oi.order_id = o.order_id
+  );
+  
+[0m14:50:39.040553 [debug] [Thread-1 (]: On model.olist_analytics.dim_products: COMMIT
+[0m14:50:39.040711 [debug] [Thread-4 (]: Opening a new connection, currently in state closed
+[0m14:50:39.042200 [debug] [Thread-3 (]: SQL status: COMMIT in 0.001 seconds
+[0m14:50:39.043014 [debug] [Thread-3 (]: Applying DROP to: "olist_db"."analytics_marts"."dim_date__dbt_backup"
+[0m14:50:39.044320 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.dim_date"
+[0m14:50:39.044523 [debug] [Thread-1 (]: SQL status: COMMIT in 0.004 seconds
+[0m14:50:39.044698 [debug] [Thread-3 (]: On model.olist_analytics.dim_date: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_date"} */
+drop table if exists "olist_db"."analytics_marts"."dim_date__dbt_backup" cascade
+[0m14:50:39.045369 [debug] [Thread-1 (]: Applying DROP to: "olist_db"."analytics_marts"."dim_products__dbt_backup"
+[0m14:50:39.045739 [debug] [Thread-1 (]: Using postgres connection "model.olist_analytics.dim_products"
+[0m14:50:39.045880 [debug] [Thread-1 (]: On model.olist_analytics.dim_products: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_products"} */
+drop table if exists "olist_db"."analytics_marts"."dim_products__dbt_backup" cascade
+[0m14:50:39.046024 [debug] [Thread-2 (]: SQL status: SELECT 10000 in 0.028 seconds
+[0m14:50:39.046164 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.001 seconds
+[0m14:50:39.047111 [debug] [Thread-2 (]: Using postgres connection "model.olist_analytics.dim_customers"
+[0m14:50:39.047254 [debug] [Thread-1 (]: SQL status: DROP TABLE in 0.001 seconds
+[0m14:50:39.047786 [debug] [Thread-3 (]: On model.olist_analytics.dim_date: Close
+[0m14:50:39.047970 [debug] [Thread-2 (]: On model.olist_analytics.dim_customers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_customers"} */
+alter table "olist_db"."analytics_marts"."dim_customers__dbt_tmp" rename to "dim_customers"
+[0m14:50:39.048574 [debug] [Thread-1 (]: On model.olist_analytics.dim_products: Close
+[0m14:50:39.048860 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d93e750>]}
+[0m14:50:39.049213 [info ] [Thread-3 (]: 8 of 10 OK created sql table model analytics_marts.dim_date .................... [[32mSELECT 256[0m in 0.05s]
+[0m14:50:39.049462 [debug] [Thread-3 (]: Finished running node model.olist_analytics.dim_date
+[0m14:50:39.049656 [debug] [Thread-3 (]: Began running node model.olist_analytics.dim_sellers
+[0m14:50:39.049848 [info ] [Thread-3 (]: 10 of 10 START sql table model analytics_marts.dim_sellers ..................... [RUN]
+[0m14:50:39.050112 [debug] [Thread-1 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10da4d7d0>]}
+[0m14:50:39.050299 [debug] [Thread-2 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m14:50:39.050459 [debug] [Thread-3 (]: Re-using an available connection from the pool (formerly model.olist_analytics.dim_date, now model.olist_analytics.dim_sellers)
+[0m14:50:39.050699 [info ] [Thread-1 (]: 6 of 10 OK created sql table model analytics_marts.dim_products ................ [[32mSELECT 5253[0m in 0.05s]
+[0m14:50:39.051359 [debug] [Thread-2 (]: On model.olist_analytics.dim_customers: COMMIT
+[0m14:50:39.051513 [debug] [Thread-3 (]: Began compiling node model.olist_analytics.dim_sellers
+[0m14:50:39.051712 [debug] [Thread-1 (]: Finished running node model.olist_analytics.dim_products
+[0m14:50:39.051866 [debug] [Thread-2 (]: Using postgres connection "model.olist_analytics.dim_customers"
+[0m14:50:39.052726 [debug] [Thread-3 (]: Writing injected SQL for node "model.olist_analytics.dim_sellers"
+[0m14:50:39.052924 [debug] [Thread-2 (]: On model.olist_analytics.dim_customers: COMMIT
+[0m14:50:39.053262 [debug] [Thread-3 (]: Began executing node model.olist_analytics.dim_sellers
+[0m14:50:39.054412 [debug] [Thread-3 (]: Writing runtime sql for node "model.olist_analytics.dim_sellers"
+[0m14:50:39.054561 [debug] [Thread-2 (]: SQL status: COMMIT in 0.001 seconds
+[0m14:50:39.055865 [debug] [Thread-2 (]: Applying DROP to: "olist_db"."analytics_marts"."dim_customers__dbt_backup"
+[0m14:50:39.056225 [debug] [Thread-2 (]: Using postgres connection "model.olist_analytics.dim_customers"
+[0m14:50:39.056377 [debug] [Thread-2 (]: On model.olist_analytics.dim_customers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_customers"} */
+drop table if exists "olist_db"."analytics_marts"."dim_customers__dbt_backup" cascade
+[0m14:50:39.056529 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.dim_sellers"
+[0m14:50:39.056700 [debug] [Thread-3 (]: On model.olist_analytics.dim_sellers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_sellers"} */
+
+  
+    
+
+  create  table "olist_db"."analytics_marts"."dim_sellers__dbt_tmp"
+  
+  
+    as
+  
+  (
+    SELECT
+    seller_id,
+    seller_zip_code_prefix,
+    seller_city,
+    seller_state
+FROM "olist_db"."analytics_staging"."stg_sellers"
+  );
+  
+[0m14:50:39.056843 [debug] [Thread-3 (]: Opening a new connection, currently in state closed
+[0m14:50:39.057064 [debug] [Thread-2 (]: SQL status: DROP TABLE in 0.000 seconds
+[0m14:50:39.057545 [debug] [Thread-2 (]: On model.olist_analytics.dim_customers: Close
+[0m14:50:39.057813 [debug] [Thread-2 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10daa0210>]}
+[0m14:50:39.058069 [info ] [Thread-2 (]: 7 of 10 OK created sql table model analytics_marts.dim_customers ............... [[32mSELECT 10000[0m in 0.06s]
+[0m14:50:39.058295 [debug] [Thread-2 (]: Finished running node model.olist_analytics.dim_customers
+[0m14:50:39.065901 [debug] [Thread-3 (]: SQL status: SELECT 890 in 0.009 seconds
+[0m14:50:39.067672 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.dim_sellers"
+[0m14:50:39.067952 [debug] [Thread-3 (]: On model.olist_analytics.dim_sellers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_sellers"} */
+alter table "olist_db"."analytics_marts"."dim_sellers__dbt_tmp" rename to "dim_sellers"
+[0m14:50:39.068718 [debug] [Thread-3 (]: SQL status: ALTER TABLE in 0.001 seconds
+[0m14:50:39.069402 [debug] [Thread-3 (]: On model.olist_analytics.dim_sellers: COMMIT
+[0m14:50:39.069570 [debug] [Thread-4 (]: SQL status: SELECT 11192 in 0.029 seconds
+[0m14:50:39.069726 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.dim_sellers"
+[0m14:50:39.070696 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.fct_order_items"
+[0m14:50:39.070845 [debug] [Thread-3 (]: On model.olist_analytics.dim_sellers: COMMIT
+[0m14:50:39.070991 [debug] [Thread-4 (]: On model.olist_analytics.fct_order_items: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.fct_order_items"} */
+alter table "olist_db"."analytics_marts"."fct_order_items__dbt_tmp" rename to "fct_order_items"
+[0m14:50:39.071614 [debug] [Thread-4 (]: SQL status: ALTER TABLE in 0.000 seconds
+[0m14:50:39.072268 [debug] [Thread-4 (]: On model.olist_analytics.fct_order_items: COMMIT
+[0m14:50:39.072424 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.fct_order_items"
+[0m14:50:39.072564 [debug] [Thread-4 (]: On model.olist_analytics.fct_order_items: COMMIT
+[0m14:50:39.073780 [debug] [Thread-3 (]: SQL status: COMMIT in 0.003 seconds
+[0m14:50:39.073916 [debug] [Thread-4 (]: SQL status: COMMIT in 0.001 seconds
+[0m14:50:39.074519 [debug] [Thread-3 (]: Applying DROP to: "olist_db"."analytics_marts"."dim_sellers__dbt_backup"
+[0m14:50:39.075158 [debug] [Thread-4 (]: Applying DROP to: "olist_db"."analytics_marts"."fct_order_items__dbt_backup"
+[0m14:50:39.075496 [debug] [Thread-3 (]: Using postgres connection "model.olist_analytics.dim_sellers"
+[0m14:50:39.075830 [debug] [Thread-4 (]: Using postgres connection "model.olist_analytics.fct_order_items"
+[0m14:50:39.075978 [debug] [Thread-3 (]: On model.olist_analytics.dim_sellers: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.dim_sellers"} */
+drop table if exists "olist_db"."analytics_marts"."dim_sellers__dbt_backup" cascade
+[0m14:50:39.076123 [debug] [Thread-4 (]: On model.olist_analytics.fct_order_items: /* {"app": "dbt", "dbt_version": "1.12.7", "profile_name": "olist_analytics", "target_name": "dev", "node_id": "model.olist_analytics.fct_order_items"} */
+drop table if exists "olist_db"."analytics_marts"."fct_order_items__dbt_backup" cascade
+[0m14:50:39.076604 [debug] [Thread-3 (]: SQL status: DROP TABLE in 0.000 seconds
+[0m14:50:39.076741 [debug] [Thread-4 (]: SQL status: DROP TABLE in 0.000 seconds
+[0m14:50:39.077196 [debug] [Thread-3 (]: On model.olist_analytics.dim_sellers: Close
+[0m14:50:39.077593 [debug] [Thread-4 (]: On model.olist_analytics.fct_order_items: Close
+[0m14:50:39.077906 [debug] [Thread-3 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d957890>]}
+[0m14:50:39.078652 [debug] [Thread-4 (]: Sending event: {'category': 'dbt', 'action': 'run_model', 'label': 'a8608bfe-2d72-4fb4-80d4-c84cfcd19dbc', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10d957890>]}
+[0m14:50:39.078227 [info ] [Thread-3 (]: 10 of 10 OK created sql table model analytics_marts.dim_sellers ................ [[32mSELECT 890[0m in 0.03s]
+[0m14:50:39.079189 [debug] [Thread-3 (]: Finished running node model.olist_analytics.dim_sellers
+[0m14:50:39.078900 [info ] [Thread-4 (]: 9 of 10 OK created sql table model analytics_marts.fct_order_items ............. [[32mSELECT 11192[0m in 0.05s]
+[0m14:50:39.079530 [debug] [Thread-4 (]: Finished running node model.olist_analytics.fct_order_items
+[0m14:50:39.080039 [debug] [MainThread]: On master: COMMIT
+[0m14:50:39.080178 [debug] [MainThread]: Using postgres connection "master"
+[0m14:50:39.080293 [debug] [MainThread]: On master: COMMIT
+[0m14:50:39.080391 [debug] [MainThread]: Opening a new connection, currently in state closed
+[0m14:50:39.086576 [debug] [MainThread]: SQL status: COMMIT in 0.006 seconds
+[0m14:50:39.086766 [debug] [MainThread]: On master: Close
+[0m14:50:39.086939 [debug] [MainThread]: Connection 'master' was properly closed.
+[0m14:50:39.087059 [debug] [MainThread]: Connection 'model.olist_analytics.dim_products' was properly closed.
+[0m14:50:39.087168 [debug] [MainThread]: Connection 'model.olist_analytics.dim_customers' was properly closed.
+[0m14:50:39.087272 [debug] [MainThread]: Connection 'model.olist_analytics.dim_sellers' was properly closed.
+[0m14:50:39.087374 [debug] [MainThread]: Connection 'model.olist_analytics.fct_order_items' was properly closed.
+[0m14:50:39.087547 [info ] [MainThread]: 
+[0m14:50:39.087690 [info ] [MainThread]: Finished running 5 table models, 5 view models in 0 hours 0 minutes and 0.29 seconds (0.29s).
+[0m14:50:39.088322 [debug] [MainThread]: Command end result
+[0m14:50:39.102550 [debug] [MainThread]: Wrote artifact WritableManifest to dbt/target/manifest.json
+[0m14:50:39.103571 [debug] [MainThread]: Wrote artifact SemanticManifest to dbt/target/semantic_manifest.json
+[0m14:50:39.104380 [debug] [MainThread]: Wrote artifact OsiDocument to dbt/target/osi_document.json
+[0m14:50:39.107225 [debug] [MainThread]: Wrote artifact RunExecutionResult to dbt/target/run_results.json
+[0m14:50:39.107365 [info ] [MainThread]: 
+[0m14:50:39.107523 [info ] [MainThread]: [32mCompleted successfully[0m
+[0m14:50:39.107649 [info ] [MainThread]: 
+[0m14:50:39.107785 [info ] [MainThread]: Done. PASS=10 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=10
+[0m14:50:39.108038 [debug] [MainThread]: Resource report: {"command_name": "run", "command_success": true, "command_wall_clock_time": 1.0270442, "process_in_blocks": "0", "process_kernel_time": 0.185609, "process_mem_max_rss": "162430976", "process_out_blocks": "0", "process_user_time": 1.32525}
+[0m14:50:39.108229 [debug] [MainThread]: Command `dbt run` succeeded at 14:50:39.108198 after 1.03 seconds
+[0m14:50:39.108390 [debug] [MainThread]: Sending event: {'category': 'dbt', 'action': 'invocation', 'label': 'end', 'context': [<snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c044890>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c0e9290>, <snowplow_tracker.self_describing_json.SelfDescribingJson object at 0x10c100650>]}
+[0m14:50:39.108536 [debug] [MainThread]: Flushing usage events
+[0m14:50:39.266091 [debug] [MainThread]: An error was encountered while trying to flush usage events

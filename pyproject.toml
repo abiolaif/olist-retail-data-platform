@@ -1,22 +1,20 @@
 [project]
 name = "olist-commerce-analytics"
 version = "0.1.0"
-description = "Add your description here"
+description = "End-to-end Olist retail relational warehouse, dbt marts, and analytics pipeline"
 readme = "README.md"
 authors = [
     { name = "biola.dev", email = "biola.dev@gmail.com" }
 ]
 requires-python = ">=3.11"
 dependencies = [
+    "dbt-postgres>=1.11.0",
     "pandas>=3.1.1",
     "psycopg2-binary>=2.9.13",
     "python-dotenv>=1.2.4",
     "sqlalchemy>=2.1.8",
+    "sqlfluff>=4.5.0",
 ]
 
-[project.scripts]
-olist-commerce-analytics = "olist_commerce_analytics:main"
-
-[build-system]
-requires = ["uv_build>=0.12.3,<0.13.0"]
-build-backend = "uv_build"
+[tool.uv]
+package = false
