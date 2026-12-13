@@ -9,11 +9,16 @@ authors = [
 requires-python = ">=3.11"
 dependencies = [
     "dbt-postgres>=1.11.0",
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
     "pandas>=3.1.1",
     "psycopg2-binary>=2.9.13",
+    "pydantic-settings>=2.16.4",
+    "pytest>=9.2.0",
     "python-dotenv>=1.2.4",
     "sqlalchemy>=2.1.8",
     "sqlfluff>=4.5.0",
+    "uvicorn[standard]>=0.56.0",
 ]
 
 [tool.uv]

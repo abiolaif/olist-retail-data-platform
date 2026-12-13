@@ -1,4 +1,4 @@
-name: Phase 2 CI (SQLFluff + Isolated Postgres + dbt Build)
+name: Phase 3 CI (SQLFluff + Isolated Postgres + dbt Build + API Tests)
 
 on:
   push:
@@ -7,7 +7,7 @@ on:
     branches: [main]
 
 jobs:
-  lint-and-dbt-build:
+  lint-dbt-and-api-tests:
     runs-on: ubuntu-latest
     services:
       postgres:
@@ -30,6 +30,9 @@ jobs:
       DB_USER: ci_user
       DB_PASSWORD: ci_password
       DB_NAME: olist_ci_db
+      APP_DB_USER: olist_reader
+      APP_DB_PASSWORD: changeme_readonly
+      DB_SSLMODE: disable
       DATA_DIR: ./ci_fixture
       SUBSET_ORDER_LIMIT: 50
 
@@ -63,3 +66,16 @@ jobs:
         run: |
           uv run dbt debug --project-dir dbt --profiles-dir dbt
           uv run dbt build --project-dir dbt --profiles-dir dbt
+
+      - name: Apply least-privilege read-only role
+        env:
+          PGPASSWORD: ci_password
+        run: psql -h localhost -U ci_user -d olist_ci_db -f sql/readonly_role.sql
+
+      - name: Run FastAPI automated test suite (if present)
+        run: |
+          if [ -d "tests" ] && [ -n "$(ls -A tests/*.py 2>/dev/null)" ]; then
+            uv run pytest -v
+          else
+            echo "No API tests found yet; skipping pytest."
+          fi
