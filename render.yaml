@@ -1,0 +1,23 @@
+services:
+  - type: web
+    name: olist-commerce-analytics-api
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen
+    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        sync: false
+      - key: APP_DB_USER
+        value: "olist_reader"
+      - key: APP_DB_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: "require"
