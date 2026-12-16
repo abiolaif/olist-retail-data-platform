@@ -4,3 +4,7 @@ __pycache__/
 *.py[cod]
 data/raw/*.csv
 .DS_Store
+dbt/target/
+dbt/logs/
+*.log
+repomix-output*.xml
