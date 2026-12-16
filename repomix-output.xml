@@ -1,0 +1,3115 @@
+This file is a merged representation of the entire codebase, combined into a single document by Repomix.
+
+<file_summary>
+This section contains a summary of this file.
+
+<purpose>
+This file contains a packed representation of the entire repository's contents.
+It is designed to be easily consumable by AI systems for analysis, code review,
+or other automated processes.
+</purpose>
+
+<file_format>
+The content is organized as follows:
+1. This summary section
+2. Repository information
+3. Directory structure
+4. Repository files (if enabled)
+5. Multiple file entries, each consisting of:
+  - File path as an attribute
+  - Full contents of the file
+</file_format>
+
+<usage_guidelines>
+- This file should be treated as read-only. Any changes should be made to the
+  original repository files, not this packed version.
+- When processing this file, use the file path to distinguish
+  between different files in the repository.
+- Be aware that this file may contain sensitive information. Handle it with
+  the same level of security as you would the original repository.
+</usage_guidelines>
+
+<notes>
+- Some files may have been excluded based on .gitignore rules and Repomix's configuration
+- Binary files are not included in this packed representation. Please refer to the Repository Structure section for a complete list of file paths, including binary files
+- Files matching patterns in .gitignore are excluded
+- Files matching default ignore patterns are excluded
+- Files are sorted by Git change count (files with more changes are at the bottom)
+</notes>
+
+</file_summary>
+
+<directory_structure>
+.github/
+  workflows/
+    ci.yml
+app/
+  __init__.py
+  config.py
+  db.py
+  main.py
+  schemas.py
+dbt/
+  models/
+    marts/
+      _marts.yml
+      dim_customers.sql
+      dim_date.sql
+      dim_products.sql
+      dim_sellers.sql
+      fct_order_items.sql
+    staging/
+      _sources.yml
+      stg_customers.sql
+      stg_order_items.sql
+      stg_orders.sql
+      stg_products.sql
+      stg_sellers.sql
+  tests/
+    assert_expected_fact_row_count.sql
+    assert_non_negative_amounts.sql
+  .user.yml
+  dbt_project.yml
+  profiles.yml
+docs/
+  screenshots/
+    swagger_categories.png
+    swagger_overview.png
+    swagger_pareto.png
+    swagger_sellers.png
+  contributions.md
+  phase2_report.md
+scripts/
+  generate_ci_fixture.py
+  run_explain_benchmark.py
+  test_dbt_failure_demo.sh
+sql/
+  analytics.sql
+  explain_benchmark.sql
+  readonly_role.sql
+  schema.sql
+  verify.sql
+src/
+  ingest.py
+  verify.py
+tests/
+  test_api.py
+.env.example
+.gitignore
+.python-version
+.sqlfluff
+docker-compose.yml
+pyproject.toml
+README.md
+render.yaml
+run1_evidence.json
+run2_evidence.json
+</directory_structure>
+
+<files>
+This section contains the contents of the repository's files.
+
+<file path="docs/contributions.md">
+# Team Contributions & Collaboration Record (EAS 550)
+
+**Repository:** https://github.com/abiolaif/olist-retail-data-platform  
+**Live Deployment:** https://olist-retail-data-platform.onrender.com/docs
+
+> **Workflow Note:** Rather than opening separate GitHub Issues, our team scoped deliverables at the start of each phase and tracked all substantive engineering work through dedicated feature branches, Pull Requests (`#1`–`#10`), peer reviews, and automated GitHub Actions CI checks before merging into `main`.
+
+---
+
+## 1. Team Roster & Primary Ownership
+
+| Team Member | GitHub Handle | Primary Technical Ownership |
+| :--- | :--- | :--- |
+| **Ajayi Abiola Ifeoluwa** | `@abiolaif` | **Data Architecture, Security & Cloud Delivery Lead:** Phase 1 3NF schema (`sql/schema.sql`), Docker Compose setup, deterministic ingestion (`src/ingest.py`), Phase 2 `dbt` star-schema marts (`dbt/models/*`) and Phase 2 report (`docs/phase2_report.md`), GitHub Actions CI (`.github/workflows/ci.yml`), Phase 3 least-privilege PostgreSQL role (`sql/readonly_role.sql`), TLS connection pooling (`app/config.py`, `app/db.py`), Neon + Render Free deployment, and final release freeze (`v1.0-phase3`). |
+| **Varshitha Gangadi** | `@Varshareddy016` | **Data Quality, Analytical SQL & Test Engineering Lead:** Phase 1/2 verification & idempotency fingerprinting (`src/verify.py`, `run1_evidence.json`, `run2_evidence.json`), Phase 2 automated `dbt` tests (`_marts.yml`, `dbt/tests/*`), CI fixture & deliberate failure demo (`scripts/generate_ci_fixture.py`, `scripts/test_dbt_failure_demo.sh`), analytical SQL queries & `EXPLAIN (ANALYZE, BUFFERS)` benchmark (`sql/analytics.sql`, `sql/explain_benchmark.sql`, `scripts/run_explain_benchmark.py`), and Phase 3 `pytest` API/security suite & Render blueprint (`tests/test_api.py`, `render.yaml`). |
+| **Anvesh Sadam** | `@find-me1` | **FastAPI Analytical Service & Integration Lead:** Phase 3 FastAPI REST endpoints, bound SQL parameters, Pydantic response/validation schemas, and secret-safe error handlers (`app/main.py`, `app/schemas.py`), plus cross-phase SQL review (`sql/verify.sql`), end-to-end Swagger UI validation, and integration testing across Phases 1–3. |
+
+---
+
+## 2. Traceable Artifacts, Branches & Pull Requests
+
+### Phase 1: Relational Modeling & Idempotent Ingestion
+* **3NF Schema, Ingestion Pipeline & Design Evidence (`docs/erd-design-and-evidence` — PR #3)**
+  * **Owner:** Ajayi Abiola Ifeoluwa (`@abiolaif`) — `sql/schema.sql`, `docker-compose.yml`, `.env.example`, `src/ingest.py`, `pyproject.toml`, `uv.lock`, `README.md`
+  * **Peer Reviewers:** Varshitha Gangadi (`@Varshareddy016`) & Anvesh Sadam (`@find-me1`) — verified 3NF decomposition (`locations`), `ON CONFLICT` idempotent upserts, and zero-diff rerun fingerprints (`run1_evidence.json`, `run2_evidence.json` via `src/verify.py` and `sql/verify.sql`)
+
+### Phase 2: Analytical SQL, `dbt` Star Schema & Automated Quality
+* **`dbt` Star Schema, Automated Tests & CI (`feat/dbt-star-schema` — PR #4)**
+  * **Owners:** Ajayi Abiola Ifeoluwa (`@abiolaif` — `dbt/dbt_project.yml`, `dbt/profiles.yml`, `dbt/models/staging/*`, `dbt/models/marts/*`, `.github/workflows/ci.yml`, `.sqlfluff`) & Varshitha Gangadi (`@Varshareddy016` — `dbt/models/marts/_marts.yml`, `dbt/tests/*`, `scripts/generate_ci_fixture.py`, `scripts/test_dbt_failure_demo.sh`)
+  * **Peer Reviewer:** Anvesh Sadam (`@find-me1`) — verified `(order_id, order_item_id)` fact grain, 24 `dbt` tests, and isolated PostgreSQL CI execution
+* **Analytical SQL Queries & `EXPLAIN (ANALYZE, BUFFERS)` Benchmark (`feat/analytics-and-explain` — PR #6)**
+  * **Owner:** Varshitha Gangadi (`@Varshareddy016`) — `sql/analytics.sql`, `sql/explain_benchmark.sql`, `scripts/run_explain_benchmark.py`
+  * **Peer Reviewer:** Ajayi Abiola Ifeoluwa (`@abiolaif`) — verified identical 9-row outputs across baseline/indexed runs and reviewed buffer-hit reductions
+* **Phase 2 Technical Report (`docs/phase2-report` — PR #7)**
+  * **Owner:** Ajayi Abiola Ifeoluwa (`@abiolaif`) — `docs/phase2_report.md`
+  * **Peer Reviewers:** Varshitha Gangadi (`@Varshareddy016`) & Anvesh Sadam (`@find-me1`) — reviewed star-schema Mermaid ERD, deliberate `dbt` failure logs, and `EXPLAIN` plan analysis
+
+### Phase 3: Analytical Application, Least-Privilege Security & Hosted Delivery
+* **Least-Privilege Read-Only Role & TLS DB Pool (`feat/readonly-role-and-db` — PR #8)**
+  * **Owner:** Ajayi Abiola Ifeoluwa (`@abiolaif`) — `sql/readonly_role.sql`, `app/config.py`, `app/db.py`, `.github/workflows/ci.yml`
+  * **Peer Reviewers:** Anvesh Sadam (`@find-me1`) & Varshitha Gangadi (`@Varshareddy016`) — verified `olist_reader` denies `public.*` access and enforces read-only transactions
+* **FastAPI Analytical Endpoints & Pydantic Schemas (`feat/fastapi-core-endpoints` — PR #9)**
+  * **Owner:** Anvesh Sadam (`@find-me1`) — `app/schemas.py`, `app/main.py`
+  * **Peer Reviewer:** Ajayi Abiola Ifeoluwa (`@abiolaif`) — verified OpenAPI `/docs` generation, bound `:param` SQL queries, and `503`/`500` secret masking
+* **Automated `pytest` API/Security Suite & Render Blueprint (`feat/api-tests-and-render-config` — PR #10)**
+  * **Owner:** Varshitha Gangadi (`@Varshareddy016`) — `tests/test_api.py`, `render.yaml`
+  * **Peer Reviewers:** Ajayi Abiola Ifeoluwa (`@abiolaif`) & Anvesh Sadam (`@find-me1`) — verified all 6 `pytest` tests in CI and live Render deployment (`docs/screenshots/*`, `README.md`, tag `v1.0-phase3`)
+
+---
+
+## 3. Weekly Integration Notes
+
+* **Phase 1 Integration (Schema & Ingestion):** Agreed on a deterministic 10,000-order subset (`11,192` line items) sorted by `(order_purchase_timestamp, order_id)` and decomposed `locations` (`zip_code_prefix` -> `city, state`) to eliminate transitive dependencies while keeping ingestion under 15 seconds. Resolved timestamp clock-skew edge cases by logging anomalies in `src/verify.py` rather than dropping valid delivered orders.
+* **Phase 2 Integration (`dbt` Marts, CI & Query Tuning):** Standardized `analytics_staging` (views) and `analytics_marts` (tables) schemas in `dbt`, added SQLFluff linting (`postgres` dialect) for `sql/*.sql`, and isolated GitHub Actions CI on a dedicated `postgres:16-alpine` container using a 50-order deterministic fixture. Integrated `EXPLAIN (ANALYZE, BUFFERS)` findings showing composite indexes cut `dim_products` buffer reads by 91.8%.
+* **Phase 3 Integration (Security, FastAPI & Render Free):** Separated ingestion/`dbt` writer credentials (`DB_USER`) from application read-only credentials (`APP_DB_USER=olist_reader`), configured TLS (`DB_SSLMODE=require`) between Render Free and Neon PostgreSQL, set Render's health check path to `/health`, and verified all endpoints via automated `pytest` tests and live Swagger UI captures.
+</file>
+
+<file path="app/__init__.py">
+
+</file>
+
+<file path="app/config.py">
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(
+        env_file=".env",
+        env_file_encoding="utf-8",
+        extra="ignore",
+    )
+
+    db_host: str = "localhost"
+    db_port: int = 5432
+    db_name: str = "olist_db"
+    app_db_user: str = "olist_reader"
+    app_db_password: str = "changeme_readonly"
+    db_sslmode: str = "prefer"  # Use 'require' in hosted production (Render/Neon)
+
+    pool_size: int = 5
+    max_overflow: int = 5
+    pool_timeout: int = 10
+
+
+settings = Settings()
+</file>
+
+<file path="app/db.py">
+from collections.abc import Generator
+from urllib.parse import quote_plus
+
+from sqlalchemy import create_engine, event
+from sqlalchemy.engine import Connection, Engine
+
+from app.config import settings
+
+
+def build_readonly_url() -> str:
+    user = quote_plus(settings.app_db_user)
+    password = quote_plus(settings.app_db_password)
+    return (
+        f"postgresql+psycopg2://{user}:{password}"
+        f"@{settings.db_host}:{settings.db_port}/{settings.db_name}"
+    )
+
+
+engine: Engine = create_engine(
+    build_readonly_url(),
+    pool_size=settings.pool_size,
+    max_overflow=settings.max_overflow,
+    pool_timeout=settings.pool_timeout,
+    pool_pre_ping=True,
+    connect_args={"sslmode": settings.db_sslmode},
+    future=True,
+)
+
+
+@event.listens_for(engine, "connect")
+def set_readonly_session(dbapi_connection, _connection_record) -> None:
+    """Enforce read-only transactions and a 10s statement timeout at the session level."""
+    cursor = dbapi_connection.cursor()
+    cursor.execute("SET SESSION CHARACTERISTICS AS TRANSACTION READ ONLY;")
+    cursor.execute("SET statement_timeout = '10s';")
+    cursor.close()
+
+
+def get_db_connection() -> Generator[Connection, None, None]:
+    with engine.connect() as conn:
+        yield conn
+</file>
+
+<file path="app/main.py">
+import logging
+
+from fastapi import Depends, FastAPI, Query, Request
+from fastapi.responses import JSONResponse
+from sqlalchemy import text
+from sqlalchemy.engine import Connection
+from sqlalchemy.exc import SQLAlchemyError
+
+from app.db import get_db_connection
+from app.schemas import (
+    CategoryMonthlyResponse,
+    CustomerParetoResponse,
+    HealthResponse,
+    SellerStateResponse,
+)
+
+logger = logging.getLogger(__name__)
+
+app = FastAPI(
+    title="Olist Commerce Analytical API (EAS 550)",
+    description=(
+        "Read-only analytical REST service powered by PostgreSQL (`analytics_marts` star schema). "
+        "Provides category revenue & MoM growth, top sellers by state with delivery SLAs, "
+        "and customer state Pareto spend concentration."
+    ),
+    version="1.0.0",
+)
+
+
+@app.exception_handler(SQLAlchemyError)
+async def sqlalchemy_exception_handler(_request: Request, exc: SQLAlchemyError) -> JSONResponse:
+    logger.error("Database query error: %s", type(exc).__name__)
+    return JSONResponse(
+        status_code=503,
+        content={"detail": "Analytical database is temporarily unavailable. Please try again later."},
+    )
+
+
+@app.exception_handler(Exception)
+async def generic_exception_handler(_request: Request, exc: Exception) -> JSONResponse:
+    logger.error("Unhandled application error: %s", type(exc).__name__)
+    return JSONResponse(
+        status_code=500,
+        content={"detail": "An internal server error occurred."},
+    )
+
+
+@app.get("/", include_in_schema=False)
+def root() -> dict[str, str]:
+    return {
+        "service": "Olist Commerce Analytical API",
+        "docs": "/docs",
+        "health": "/health",
+    }
+
+
+@app.get("/health", response_model=HealthResponse, tags=["System"])
+def health_check(conn: Connection = Depends(get_db_connection)) -> HealthResponse:
+    """Verify live read-only connectivity to PostgreSQL."""
+    conn.execute(text("SELECT 1"))
+    return HealthResponse(status="ok", database="connected")
+
+
+@app.get(
+    "/api/v1/categories/monthly-performance",
+    response_model=CategoryMonthlyResponse,
+    tags=["Analytics"],
+    summary="Monthly category revenue, freight share, and MoM growth",
+)
+def get_category_monthly_performance(
+    year_month: str | None = Query(
+        default=None,
+        pattern=r"^\d{4}-\d{2}$",
+        description="Filter by purchase month in YYYY-MM format (e.g., 2017-05).",
+        examples=["2017-05"],
+    ),
+    category: str | None = Query(
+        default=None,
+        min_length=1,
+        max_length=100,
+        description="Filter by exact product_category_name (e.g., beleza_saude).",
+        examples=["beleza_saude"],
+    ),
+    limit: int = Query(
+        default=25,
+        ge=1,
+        le=100,
+        description="Maximum number of rows to return (1–100).",
+    ),
+    conn: Connection = Depends(get_db_connection),
+) -> CategoryMonthlyResponse:
+    sql = text(
+        """
+        WITH monthly_category_sales AS (
+            SELECT
+                d.year_month,
+                p.product_category_name,
+                COUNT(DISTINCT f.order_id) AS order_count,
+                COUNT(*) AS units_sold,
+                ROUND(SUM(f.item_price), 2) AS product_revenue_brl,
+                ROUND(
+                    SUM(f.freight_value) / NULLIF(SUM(f.total_item_amount), 0) * 100,
+                    2
+                ) AS freight_share_pct
+            FROM analytics_marts.fct_order_items AS f
+            INNER JOIN analytics_marts.dim_products AS p
+                ON f.product_id = p.product_id
+            INNER JOIN analytics_marts.dim_date AS d
+                ON f.order_purchase_date = d.date_day
+            WHERE f.order_status NOT IN ('canceled', 'unavailable')
+            GROUP BY d.year_month, p.product_category_name
+        ),
+        with_mom AS (
+            SELECT
+                year_month,
+                product_category_name,
+                order_count,
+                units_sold,
+                product_revenue_brl,
+                freight_share_pct,
+                LAG(product_revenue_brl) OVER (
+                    PARTITION BY product_category_name
+                    ORDER BY year_month
+                ) AS prev_month_revenue_brl,
+                ROUND(
+                    (product_revenue_brl - LAG(product_revenue_brl) OVER (
+                        PARTITION BY product_category_name
+                        ORDER BY year_month
+                    )) / NULLIF(LAG(product_revenue_brl) OVER (
+                        PARTITION BY product_category_name
+                        ORDER BY year_month
+                    ), 0) * 100,
+                    2
+                ) AS mom_revenue_growth_pct
+            FROM monthly_category_sales
+        )
+        SELECT
+            year_month,
+            product_category_name,
+            order_count,
+            units_sold,
+            product_revenue_brl::DOUBLE PRECISION AS product_revenue_brl,
+            freight_share_pct::DOUBLE PRECISION AS freight_share_pct,
+            prev_month_revenue_brl::DOUBLE PRECISION AS prev_month_revenue_brl,
+            mom_revenue_growth_pct::DOUBLE PRECISION AS mom_revenue_growth_pct
+        FROM with_mom
+        WHERE (:year_month IS NULL OR year_month = :year_month)
+          AND (:category IS NULL OR product_category_name = :category)
+        ORDER BY year_month DESC, product_revenue_brl DESC
+        LIMIT :limit
+        """
+    )
+    rows = conn.execute(
+        sql,
+        {"year_month": year_month, "category": category, "limit": limit},
+    ).mappings().all()
+
+    data = [dict(r) for r in rows]
+    msg = None if data else "No category performance records matched the provided filters."
+    return CategoryMonthlyResponse(count=len(data), message=msg, data=data)
+
+
+@app.get(
+    "/api/v1/sellers/top-by-state",
+    response_model=SellerStateResponse,
+    tags=["Analytics"],
+    summary="Top sellers per state by GMV and on-time delivery SLA",
+)
+def get_top_sellers_by_state(
+    state: str | None = Query(
+        default=None,
+        pattern=r"^[A-Z]{2}$",
+        description="Optional 2-letter uppercase Brazilian state code (e.g., SP, RJ, PR).",
+        examples=["SP"],
+    ),
+    min_orders: int = Query(
+        default=5,
+        ge=1,
+        le=1000,
+        description="Minimum delivered orders required for a seller to qualify.",
+    ),
+    top_n: int = Query(
+        default=3,
+        ge=1,
+        le=10,
+        description="Maximum ranked sellers returned per state (1–10).",
+    ),
+    conn: Connection = Depends(get_db_connection),
+) -> SellerStateResponse:
+    sql = text(
+        """
+        WITH seller_performance AS (
+            SELECT
+                s.seller_state,
+                s.seller_city,
+                s.seller_id,
+                COUNT(DISTINCT f.order_id) AS delivered_orders,
+                ROUND(SUM(f.item_price), 2) AS total_gmv_brl,
+                ROUND(AVG(f.actual_delivery_days), 2) AS avg_delivery_days,
+                ROUND(
+                    COUNT(*) FILTER (WHERE f.is_delivered_on_time IS TRUE)::NUMERIC
+                    / NULLIF(COUNT(*) FILTER (WHERE f.is_delivered_on_time IS NOT NULL), 0) * 100,
+                    2
+                ) AS on_time_delivery_pct
+            FROM analytics_marts.fct_order_items AS f
+            INNER JOIN analytics_marts.dim_sellers AS s
+                ON f.seller_id = s.seller_id
+            WHERE f.order_status = 'delivered'
+              AND (:state IS NULL OR s.seller_state = :state)
+            GROUP BY s.seller_state, s.seller_city, s.seller_id
+            HAVING COUNT(DISTINCT f.order_id) >= :min_orders
+        ),
+        ranked_sellers AS (
+            SELECT
+                seller_state,
+                seller_city,
+                seller_id,
+                delivered_orders,
+                total_gmv_brl,
+                avg_delivery_days,
+                on_time_delivery_pct,
+                RANK() OVER (
+                    PARTITION BY seller_state
+                    ORDER BY total_gmv_brl DESC
+                ) AS state_gmv_rank
+            FROM seller_performance
+        )
+        SELECT
+            seller_state,
+            state_gmv_rank,
+            seller_city,
+            seller_id,
+            delivered_orders,
+            total_gmv_brl::DOUBLE PRECISION AS total_gmv_brl,
+            avg_delivery_days::DOUBLE PRECISION AS avg_delivery_days,
+            on_time_delivery_pct::DOUBLE PRECISION AS on_time_delivery_pct
+        FROM ranked_sellers
+        WHERE state_gmv_rank <= :top_n
+        ORDER BY seller_state ASC, state_gmv_rank ASC
+        """
+    )
+    rows = conn.execute(
+        sql,
+        {"state": state, "min_orders": min_orders, "top_n": top_n},
+    ).mappings().all()
+
+    data = [dict(r) for r in rows]
+    msg = None if data else "No sellers matched the provided state and minimum order threshold."
+    return SellerStateResponse(count=len(data), message=msg, data=data)
+
+
+@app.get(
+    "/api/v1/customers/state-pareto",
+    response_model=CustomerParetoResponse,
+    tags=["Analytics"],
+    summary="Customer state Pareto analysis (cumulative spend share & repeat buyers)",
+)
+def get_customer_state_pareto(
+    min_spend_brl: float = Query(
+        default=0.0,
+        ge=0.0,
+        description="Filter states with gross spend greater than or equal to this BRL threshold.",
+        examples=[10000.0],
+    ),
+    conn: Connection = Depends(get_db_connection),
+) -> CustomerParetoResponse:
+    sql = text(
+        """
+        WITH state_summary AS (
+            SELECT
+                c.customer_state,
+                COUNT(DISTINCT c.customer_unique_id) AS unique_buyers,
+                COUNT(DISTINCT f.order_id) AS total_orders,
+                COUNT(DISTINCT f.order_id) FILTER (WHERE c.is_repeat_buyer) AS repeat_buyer_orders,
+                ROUND(SUM(f.total_item_amount), 2) AS gross_spend_brl
+            FROM analytics_marts.fct_order_items AS f
+            INNER JOIN analytics_marts.dim_customers AS c
+                ON f.customer_id = c.customer_id
+            WHERE f.order_status NOT IN ('canceled', 'unavailable')
+            GROUP BY c.customer_state
+        ),
+        pareto AS (
+            SELECT
+                customer_state,
+                unique_buyers,
+                total_orders,
+                repeat_buyer_orders,
+                gross_spend_brl,
+                ROUND(
+                    gross_spend_brl / NULLIF(SUM(gross_spend_brl) OVER (), 0) * 100,
+                    2
+                ) AS pct_of_total_spend,
+                ROUND(
+                    SUM(gross_spend_brl) OVER (
+                        ORDER BY gross_spend_brl DESC
+                        ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+                    ) / NULLIF(SUM(gross_spend_brl) OVER (), 0) * 100,
+                    2
+                ) AS cumulative_spend_pct
+            FROM state_summary
+        )
+        SELECT
+            customer_state,
+            unique_buyers,
+            total_orders,
+            repeat_buyer_orders,
+            gross_spend_brl::DOUBLE PRECISION AS gross_spend_brl,
+            pct_of_total_spend::DOUBLE PRECISION AS pct_of_total_spend,
+            cumulative_spend_pct::DOUBLE PRECISION AS cumulative_spend_pct
+        FROM pareto
+        WHERE gross_spend_brl >= :min_spend_brl
+        ORDER BY gross_spend_brl DESC
+        """
+    )
+    rows = conn.execute(sql, {"min_spend_brl": min_spend_brl}).mappings().all()
+
+    data = [dict(r) for r in rows]
+    msg = None if data else "No customer states matched the minimum spend threshold."
+    return CustomerParetoResponse(count=len(data), message=msg, data=data)
+</file>
+
+<file path="app/schemas.py">
+from pydantic import BaseModel, Field
+
+
+class HealthResponse(BaseModel):
+    status: str = Field(examples=["ok"])
+    database: str = Field(examples=["connected"])
+
+
+class CategoryMonthlyRecord(BaseModel):
+    year_month: str = Field(examples=["2017-05"])
+    product_category_name: str = Field(examples=["informatica_acessorios"])
+    order_count: int = Field(examples=[145])
+    units_sold: int = Field(examples=[174])
+    product_revenue_brl: float = Field(examples=[27719.55])
+    freight_share_pct: float | None = Field(examples=[10.75])
+    prev_month_revenue_brl: float | None = Field(examples=[19550.16])
+    mom_revenue_growth_pct: float | None = Field(examples=[41.79])
+
+
+class CategoryMonthlyResponse(BaseModel):
+    count: int = Field(examples=[1])
+    message: str | None = Field(default=None, examples=[None])
+    data: list[CategoryMonthlyRecord]
+
+
+class SellerStateRecord(BaseModel):
+    seller_state: str = Field(examples=["SP"])
+    state_gmv_rank: int = Field(examples=[1])
+    seller_city: str = Field(examples=["barueri"])
+    seller_id: str = Field(examples=["7e93a43ef30c4f03f38b393420bc753a"])
+    delivered_orders: int = Field(examples=[77])
+    total_gmv_brl: float = Field(examples=[49464.65])
+    avg_delivery_days: float | None = Field(examples=[14.19])
+    on_time_delivery_pct: float | None = Field(examples=[96.1])
+
+
+class SellerStateResponse(BaseModel):
+    count: int = Field(examples=[1])
+    message: str | None = Field(default=None, examples=[None])
+    data: list[SellerStateRecord]
+
+
+class CustomerParetoRecord(BaseModel):
+    customer_state: str = Field(examples=["SP"])
+    unique_buyers: int = Field(examples=[3584])
+    total_orders: int = Field(examples=[3660])
+    repeat_buyer_orders: int = Field(examples=[154])
+    gross_spend_brl: float = Field(examples=[546773.05])
+    pct_of_total_spend: float = Field(examples=[33.86])
+    cumulative_spend_pct: float = Field(examples=[33.86])
+
+
+class CustomerParetoResponse(BaseModel):
+    count: int = Field(examples=[1])
+    message: str | None = Field(default=None, examples=[None])
+    data: list[CustomerParetoRecord]
+</file>
+
+<file path="dbt/models/marts/_marts.yml">
+version: 2
+
+models:
+  - name: fct_order_items
+    description: "Fact table at the order line-item grain (1 row per order_id + order_item_id). Prevents fan-out when joining product, seller, customer, and date dimensions."
+    columns:
+      - name: order_id
+        description: "Foreign key to parent order."
+        tests:
+          - not_null
+      - name: order_item_id
+        description: "Sequential item number within the order (1..N)."
+        tests:
+          - not_null
+      - name: product_id
+        description: "Foreign key to dim_products."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_products')
+              field: product_id
+      - name: seller_id
+        description: "Foreign key to dim_sellers."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_sellers')
+              field: seller_id
+      - name: customer_id
+        description: "Foreign key to dim_customers."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customers')
+              field: customer_id
+      - name: order_purchase_date
+        description: "Foreign key to dim_date."
+        tests:
+          - not_null
+          - relationships:
+              to: ref('dim_date')
+              field: date_day
+      - name: order_status
+        description: "Normalized order lifecycle status."
+        tests:
+          - accepted_values:
+              values:
+                [
+                  "created",
+                  "approved",
+                  "invoiced",
+                  "processing",
+                  "shipped",
+                  "delivered",
+                  "unavailable",
+                  "canceled",
+                ]
+      - name: item_price
+        description: "Line-item product price in BRL (excluding freight)."
+        tests:
+          - not_null
+      - name: freight_value
+        description: "Line-item shipping charge in BRL."
+        tests:
+          - not_null
+
+  - name: dim_products
+    description: "Product dimension with cleaned category names and computed package volume."
+    columns:
+      - name: product_id
+        description: "Primary key of the product dimension."
+        tests:
+          - unique
+          - not_null
+      - name: product_category_name
+        description: "Normalized category name (defaults to 'uncategorized')."
+        tests:
+          - not_null
+
+  - name: dim_sellers
+    description: "Seller dimension enriched with city and state from locations."
+    columns:
+      - name: seller_id
+        description: "Primary key of the seller dimension."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_customers
+    description: "Customer token dimension enriched with location and repeat-buyer flag."
+    columns:
+      - name: customer_id
+        description: "Primary key of the customer dimension."
+        tests:
+          - unique
+          - not_null
+
+  - name: dim_date
+    description: "Calendar date dimension spanning the min and max purchase dates."
+    columns:
+      - name: date_day
+        description: "Primary key calendar date."
+        tests:
+          - unique
+          - not_null
+</file>
+
+<file path="dbt/models/marts/dim_customers.sql">
+WITH account_stats AS (
+    SELECT
+        customer_unique_id,
+        COUNT(DISTINCT customer_id) AS total_orders_in_subset
+    FROM {{ ref('stg_customers') }}
+    GROUP BY customer_unique_id
+)
+SELECT
+    c.customer_id,
+    c.customer_unique_id,
+    c.customer_zip_code_prefix,
+    c.customer_city,
+    c.customer_state,
+    (a.total_orders_in_subset > 1) AS is_repeat_buyer
+FROM {{ ref('stg_customers') }} AS c
+INNER JOIN account_stats AS a
+    ON c.customer_unique_id = a.customer_unique_id
+</file>
+
+<file path="dbt/models/marts/dim_date.sql">
+WITH bounds AS (
+    SELECT
+        MIN(order_purchase_date) AS min_date,
+        MAX(order_purchase_date) AS max_date
+    FROM {{ ref('stg_orders') }}
+),
+spine AS (
+    SELECT GENERATE_SERIES(min_date, max_date, INTERVAL '1 day')::DATE AS date_day
+    FROM bounds
+)
+SELECT
+    date_day,
+    EXTRACT(YEAR FROM date_day)::INT AS year_num,
+    EXTRACT(QUARTER FROM date_day)::INT AS quarter_num,
+    EXTRACT(MONTH FROM date_day)::INT AS month_num,
+    TO_CHAR(date_day, 'YYYY-MM') AS year_month,
+    TO_CHAR(date_day, 'Month') AS month_name,
+    EXTRACT(ISODOW FROM date_day)::INT AS day_of_week,
+    (EXTRACT(ISODOW FROM date_day) IN (6, 7)) AS is_weekend
+FROM spine
+</file>
+
+<file path="dbt/models/marts/dim_products.sql">
+SELECT
+    product_id,
+    product_category_name,
+    product_name_length,
+    product_description_length,
+    product_photos_qty,
+    product_weight_g,
+    product_length_cm,
+    product_height_cm,
+    product_width_cm,
+    product_volume_cm3
+FROM {{ ref('stg_products') }}
+</file>
+
+<file path="dbt/models/marts/dim_sellers.sql">
+SELECT
+    seller_id,
+    seller_zip_code_prefix,
+    seller_city,
+    seller_state
+FROM {{ ref('stg_sellers') }}
+</file>
+
+<file path="dbt/models/marts/fct_order_items.sql">
+SELECT
+    oi.order_id,
+    oi.order_item_id,
+    o.customer_id,
+    oi.product_id,
+    oi.seller_id,
+    o.order_purchase_date,
+    o.order_purchase_month,
+    o.order_purchase_timestamp,
+    o.order_status,
+    oi.shipping_limit_date,
+    oi.item_price,
+    oi.freight_value,
+    oi.total_item_amount,
+    o.actual_delivery_days,
+    o.is_delivered_on_time
+FROM {{ ref('stg_order_items') }} AS oi
+INNER JOIN {{ ref('stg_orders') }} AS o
+    ON oi.order_id = o.order_id
+</file>
+
+<file path="dbt/models/staging/_sources.yml">
+version: 2
+
+sources:
+  - name: olist_raw
+    description: "Normalized 3NF Olist source tables loaded in Phase 1."
+    schema: public
+    tables:
+      - name: orders
+        description: "Order headers with lifecycle timestamps."
+      - name: order_items
+        description: "Order line items at (order_id, order_item_id) grain."
+      - name: products
+        description: "Product catalog attributes and dimensions."
+      - name: sellers
+        description: "Merchant records linked to Brazilian postal prefixes."
+      - name: customers
+        description: "Per-order customer tokens mapped to persistent accounts and locations."
+      - name: customer_accounts
+        description: "Persistent unique buyer identities."
+      - name: locations
+        description: "Canonical 5-digit Brazilian zip_code_prefix lookup."
+</file>
+
+<file path="dbt/models/staging/stg_customers.sql">
+SELECT
+    c.customer_id,
+    c.customer_unique_id,
+    c.zip_code_prefix AS customer_zip_code_prefix,
+    l.city AS customer_city,
+    l.state AS customer_state
+FROM {{ source('olist_raw', 'customers') }} AS c
+INNER JOIN {{ source('olist_raw', 'locations') }} AS l
+    ON c.zip_code_prefix = l.zip_code_prefix
+</file>
+
+<file path="dbt/models/staging/stg_order_items.sql">
+SELECT
+    order_id,
+    order_item_id,
+    product_id,
+    seller_id,
+    shipping_limit_date,
+    price::NUMERIC(10, 2) AS item_price,
+    freight_value::NUMERIC(10, 2) AS freight_value,
+    (price + freight_value)::NUMERIC(10, 2) AS total_item_amount
+FROM {{ source('olist_raw', 'order_items') }}
+</file>
+
+<file path="dbt/models/staging/stg_orders.sql">
+SELECT
+    order_id,
+    customer_id,
+    LOWER(TRIM(order_status)) AS order_status,
+    order_purchase_timestamp,
+    DATE_TRUNC('month', order_purchase_timestamp)::DATE AS order_purchase_month,
+    order_purchase_timestamp::DATE AS order_purchase_date,
+    order_approved_at,
+    order_delivered_carrier_date,
+    order_delivered_customer_date,
+    order_estimated_delivery_date,
+    CASE
+        WHEN order_delivered_customer_date IS NOT NULL
+         AND order_delivered_customer_date >= order_purchase_timestamp
+        THEN ROUND(
+            EXTRACT(EPOCH FROM (order_delivered_customer_date - order_purchase_timestamp)) / 86400.0,
+            2
+        )
+        ELSE NULL
+    END AS actual_delivery_days,
+    CASE
+        WHEN order_delivered_customer_date IS NOT NULL
+        THEN (order_delivered_customer_date::DATE <= order_estimated_delivery_date::DATE)
+        ELSE NULL
+    END AS is_delivered_on_time
+FROM {{ source('olist_raw', 'orders') }}
+</file>
+
+<file path="dbt/models/staging/stg_products.sql">
+SELECT
+    product_id,
+    COALESCE(NULLIF(TRIM(product_category_name), ''), 'uncategorized') AS product_category_name,
+    product_name_length,
+    product_description_length,
+    product_photos_qty,
+    product_weight_g,
+    product_length_cm,
+    product_height_cm,
+    product_width_cm,
+    CASE
+        WHEN product_length_cm IS NOT NULL
+         AND product_height_cm IS NOT NULL
+         AND product_width_cm IS NOT NULL
+        THEN (product_length_cm * product_height_cm * product_width_cm)
+        ELSE NULL
+    END AS product_volume_cm3
+FROM {{ source('olist_raw', 'products') }}
+</file>
+
+<file path="dbt/models/staging/stg_sellers.sql">
+SELECT
+    s.seller_id,
+    s.zip_code_prefix AS seller_zip_code_prefix,
+    l.city AS seller_city,
+    l.state AS seller_state
+FROM {{ source('olist_raw', 'sellers') }} AS s
+INNER JOIN {{ source('olist_raw', 'locations') }} AS l
+    ON s.zip_code_prefix = l.zip_code_prefix
+</file>
+
+<file path="dbt/tests/assert_expected_fact_row_count.sql">
+WITH stats AS (
+    SELECT
+        COUNT(*) AS fact_rows,
+        COUNT(DISTINCT order_id) AS order_rows
+    FROM {{ ref('fct_order_items') }}
+)
+SELECT *
+FROM stats
+WHERE fact_rows = 0
+   OR (order_rows = 10000 AND fact_rows <> 11192)
+</file>
+
+<file path="dbt/tests/assert_non_negative_amounts.sql">
+SELECT
+    order_id,
+    order_item_id,
+    item_price,
+    freight_value,
+    total_item_amount
+FROM {{ ref('fct_order_items') }}
+WHERE item_price < 0
+   OR freight_value < 0
+   OR total_item_amount <> (item_price + freight_value)
+</file>
+
+<file path="dbt/.user.yml">
+id: e9da7d0d-6cc3-44b9-b9e0-76edb5cab257
+</file>
+
+<file path="dbt/dbt_project.yml">
+name: 'olist_analytics'
+version: '1.0.0'
+config-version: 2
+
+profile: 'olist_analytics'
+
+model-paths: ["models"]
+test-paths: ["tests"]
+analysis-paths: ["analyses"]
+macro-paths: ["macros"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  olist_analytics:
+    staging:
+      +schema: staging
+      +materialized: view
+    marts:
+      +schema: marts
+      +materialized: table
+</file>
+
+<file path="dbt/profiles.yml">
+olist_analytics:
+  target: dev
+  outputs:
+    dev:
+      type: postgres
+      host: "{{ env_var('DB_HOST', 'localhost') }}"
+      port: "{{ env_var('DB_PORT', '5432') | int }}"
+      user: "{{ env_var('DB_USER', 'postgres') }}"
+      password: "{{ env_var('DB_PASSWORD', 'changeme') }}"
+      dbname: "{{ env_var('DB_NAME', 'olist_db') }}"
+      schema: analytics
+      threads: 4
+</file>
+
+<file path="docs/phase2_report.md">
+# Phase 2 Report: Analytical SQL, Automated Quality & Query Performance (EAS 550)
+
+This report documents the Phase 2 analytical transformation layer built on top of the normalized 3NF Olist PostgreSQL warehouse (`public` schema), covering star-schema dimensional modeling in `dbt`, automated data quality testing and CI, three analytical SQL queries, and an `EXPLAIN (ANALYZE, BUFFERS)` execution-plan investigation.
+
+---
+
+## 1. Star-Schema Dimensional Model
+
+### 1.1 Dimensional Architecture Diagram
+
+```mermaid
+erDiagram
+    DIM_PRODUCTS ||--o{ FCT_ORDER_ITEMS : "categorizes (1:N)"
+    DIM_SELLERS ||--o{ FCT_ORDER_ITEMS : "fulfills (1:N)"
+    DIM_CUSTOMERS ||--o{ FCT_ORDER_ITEMS : "purchases (1:N)"
+    DIM_DATE ||--o{ FCT_ORDER_ITEMS : "dates purchase (1:N)"
+
+    FCT_ORDER_ITEMS {
+        varchar(32) order_id PK, FK
+        int order_item_id PK
+        varchar(32) customer_id FK
+        varchar(32) product_id FK
+        varchar(32) seller_id FK
+        date order_purchase_date FK
+        date order_purchase_month
+        timestamp order_purchase_timestamp
+        varchar(20) order_status
+        timestamp shipping_limit_date
+        numeric(10_2) item_price
+        numeric(10_2) freight_value
+        numeric(10_2) total_item_amount
+        numeric actual_delivery_days
+        boolean is_delivered_on_time
+    }
+
+    DIM_PRODUCTS {
+        varchar(32) product_id PK
+        varchar(100) product_category_name
+        int product_name_length
+        int product_description_length
+        int product_photos_qty
+        int product_weight_g
+        int product_length_cm
+        int product_height_cm
+        int product_width_cm
+        int product_volume_cm3
+    }
+
+    DIM_SELLERS {
+        varchar(32) seller_id PK
+        char(5) seller_zip_code_prefix
+        varchar(100) seller_city
+        char(2) seller_state
+    }
+
+    DIM_CUSTOMERS {
+        varchar(32) customer_id PK
+        varchar(32) customer_unique_id
+        char(5) customer_zip_code_prefix
+        varchar(100) customer_city
+        char(2) customer_state
+        boolean is_repeat_buyer
+    }
+
+    DIM_DATE {
+        date date_day PK
+        int year_num
+        int quarter_num
+        int month_num
+        varchar(7) year_month
+        varchar(15) month_name
+        int day_of_week
+        boolean is_weekend
+    }
+```
+
+### 1.2 Fact Grain, Measures & Fan-Out Prevention
+
+* **Staging Layer (`analytics_staging` — materialized as views):**
+  * `stg_orders`: Standardizes `order_status`, derives `order_purchase_date` and `order_purchase_month`, computes `actual_delivery_days` (guarded against minor carrier clock skew where delivery precedes purchase), and evaluates `is_delivered_on_time`.
+  * `stg_order_items`: Casts monetary columns (`item_price`, `freight_value`) and computes `total_item_amount = item_price + freight_value`.
+  * `stg_products`: Imputes missing categories as `'uncategorized'` and derives `product_volume_cm3`.
+  * `stg_sellers` & `stg_customers`: Denormalize canonical `city` and `state` attributes from `public.locations` onto seller and customer entities.
+* **Fact Grain (`analytics_marts.fct_order_items` — 11,192 rows):**
+  * Each row represents **one order line item** uniquely identified by `(order_id, order_item_id)`.
+* **Additive vs. Order-Level Measures:**
+  * **Additive line-item measures:** `item_price`, `freight_value`, and `total_item_amount` can be summed safely across any dimension slice (`product_category_name`, `seller_state`, `customer_state`, or `year_month`).
+  * **Order-level attributes:** `actual_delivery_days` and `is_delivered_on_time` originate at the order header level (`10,000` distinct orders). Order counts are always aggregated via `COUNT(DISTINCT order_id)` rather than `COUNT(*)`.
+* **Preventing Fan-Out and Double-Counting:**
+  * Every dimension table (`dim_products` [5,253 rows], `dim_sellers` [890 rows], `dim_customers` [10,000 rows], and `dim_date` [256 rows]) enforces a strict single-column primary key (`unique` + `not_null`). Joining any combination of dimensions to `fct_order_items` (`N:1` relationships) preserves the exact `11,192` line-item row count with zero row multiplication.
+
+---
+
+## 2. Automated `dbt` Data Tests, Documentation & Deliberate Failure Evidence
+
+### 2.1 Test Coverage & Documentation (`dbt docs generate`)
+
+All models and key columns are documented in `dbt/models/marts/_marts.yml` and `dbt/models/staging/_sources.yml`, and `uv run dbt docs generate --project-dir dbt --profiles-dir dbt` compiles `manifest.json` and `catalog.json` cleanly. Twenty-four automated `dbt` data tests execute during `dbt build`:
+
+1. **Key Uniqueness & Non-Nullness (`unique`, `not_null`):** Enforced on primary keys `dim_products.product_id`, `dim_sellers.seller_id`, `dim_customers.customer_id`, `dim_date.date_day`, and all foreign keys and monetary columns in `fct_order_items`.
+2. **Referential Integrity (`relationships`):** Verifies zero orphaned keys between `fct_order_items` and `dim_products`, `dim_sellers`, `dim_customers`, and `dim_date`.
+3. **Domain Enum Validation (`accepted_values`):** Restricts `fct_order_items.order_status` to Olist's 8 valid lifecycle states (`created`, `approved`, `invoiced`, `processing`, `shipped`, `delivered`, `unavailable`, `canceled`).
+4. **Custom Business Rule (`dbt/tests/assert_non_negative_amounts.sql`):** Fails if `item_price < 0`, `freight_value < 0`, or `total_item_amount <> item_price + freight_value`.
+5. **Expected Nonzero Fact Row Count (`dbt/tests/assert_expected_fact_row_count.sql`):** Fails if `fct_order_items` has `0` rows or if the 10,000-order subset deviates from `11,192` line items.
+
+### 2.2 Deliberate Invalid Fixture Failure & Recovery Log
+
+Running `bash scripts/test_dbt_failure_demo.sh` confirms that `dbt build` passes on valid data (`PASS=34, ERROR=0`), catches a deliberately injected invalid row (`order_status = 'corrupted_status'`), and recovers completely once the invalid fixture is removed:
+
+```text
+=== 1. Baseline: verify dbt build passes on valid data ===
+00:21:09  Found 10 models, 24 data tests, 7 sources, 478 macros
+00:21:10  Finished running 5 table models, 24 data tests, 5 view models in 0 hours 0 minutes and 0.59 seconds (0.59s).
+00:21:10  Done. PASS=34 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=34
+
+=== 2. Insert deliberate invalid row (unknown order_status='corrupted_status') ===
+ALTER TABLE
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+INSERT 0 1
+
+=== 3. Run dbt build (expecting accepted_values test failure) ===
+00:21:12  9 of 34 OK created sql table model analytics_marts.fct_order_items ............. [SELECT 11193 in 0.07s]
+00:21:12  20 of 34 FAIL 1 accepted_values_fct_order_items_order_status__created__approved__invoiced__processing__shipped__delivered__unavailable__canceled  [FAIL 1 in 0.04s]
+00:21:12  Completed with 1 error, 0 partial successes, and 0 warnings:
+00:21:12  [ERROR]: in test accepted_values_fct_order_items_order_status__created__approved__invoiced__processing__shipped__delivered__unavailable__canceled (models/marts/_marts.yml)
+00:21:12    Got 1 result, configured to fail if != 0
+00:21:12  Done. PASS=33 WARN=0 ERROR=1 SKIP=0 NO-OP=0 REUSED=0 TOTAL=34
+SUCCESS: dbt caught the deliberate invalid row as expected.
+
+=== 4. Clean up invalid fixture and restore DDL constraint ===
+DELETE 1
+DELETE 1
+DELETE 1
+ALTER TABLE
+
+=== 5. Re-run dbt build to confirm full recovery ===
+00:21:14  9 of 34 OK created sql table model analytics_marts.fct_order_items ............. [SELECT 11192 in 0.07s]
+00:21:14  Finished running 5 table models, 24 data tests, 5 view models in 0 hours 0 minutes and 0.56 seconds (0.56s).
+00:21:14  Done. PASS=34 WARN=0 ERROR=0 SKIP=0 NO-OP=0 REUSED=0 TOTAL=34
+```
+
+### 2.3 Continuous Integration (GitHub Actions)
+
+The workflow `.github/workflows/ci.yml` triggers on every `push` and `pull_request` targeting `main`:
+1. Lints all plain SQL scripts in `sql/` via `uv run sqlfluff lint sql/`.
+2. Spins up an isolated `postgres:16-alpine` service container (`olist_ci_db`) so CI never touches the local database.
+3. Initializes `sql/schema.sql`, generates a deterministic 50-order CSV fixture (`scripts/generate_ci_fixture.py`), ingests and verifies it via `src/ingest.py` and `src/verify.py`, and executes `uv run dbt debug` and `uv run dbt build`.
+
+---
+
+## 3. Analytical SQL Queries & Business Interpretation (`sql/analytics.sql`)
+
+### Query 1: Monthly Category Revenue, Freight Share & Month-over-Month Growth
+* **SQL Constructs:** Multi-table inner joins (`fct_order_items`, `dim_products`, `dim_date`), distinct order aggregation, CTE (`monthly_category_sales`), and `LAG()` window function partitioned by `product_category_name`.
+* **Key Measures & Findings:**
+  * In `2017-05` (the latest full month in the 10,000-order subset), **`informatica_acessorios`** led all categories with **R$ 27,719.55** in product revenue across **145 orders** (174 units), representing a **+41.79% MoM increase** over April 2017 (`R$ 19,550.16`).
+  * **`beleza_saude`** ranked second in `2017-05` at **R$ 23,418.46** (+2.80% MoM), whereas **`cama_mesa_banho`** (highest order count at 162 orders, R$ 15,780.85) declined **-35.19% MoM** from April (`R$ 24,347.69`).
+  * **Freight Share Insights:** High-value compact goods such as `instrumentos_musicais` (**4.20%**) and `relogios_presentes` (**5.95%**) exhibit low shipping-to-price ratios, while lower-priced bulky items such as `telefonia` (**28.48%**) and `utilidades_domesticas` (**22.15%**) carry substantial shipping overhead relative to item price.
+
+### Query 2: Top-3 Sellers per State by GMV & On-Time Delivery Rate
+* **SQL Constructs:** Star-schema join (`fct_order_items` $\bowtie$ `dim_sellers`), conditional aggregation (`COUNT(*) FILTER (WHERE ...)`), CTEs (`seller_performance`, `ranked_sellers`), and `RANK() OVER (PARTITION BY seller_state ORDER BY total_gmv_brl DESC)`.
+* **Key Measures & Findings:**
+  * Among merchants with at least 5 delivered orders in the subset (34 top-3 state entries across 14 states), **São Paulo (`SP`)** dominates merchant volume: `#1` in **Barueri** (`7e93a43ef30c4f03f38b393420bc753a`) generated **R$ 49,464.65** across 77 orders (96.10% on-time, 14.19 avg days), followed by `#2` in **São Paulo** (`7a67c85e85bb2ce8582c35f2203ad736`) with **199 delivered orders** (R$ 23,969.99, 11.20 avg days).
+  * **Rio de Janeiro (`RJ`)** `#1` in **Petrópolis** (`620c87c171fb2a6dd6e8bb4dec959fc6`) achieved **R$ 38,034.20** across 180 orders with a **95.85%** on-time delivery rate, while `#2` in Rio de Janeiro city (`46dc3b2cc0980fb8ec44634e21d2718e`) maintained **100.00% on-time delivery** across 57 orders (10.76 avg days).
+
+### Query 3: Customer State Pareto Analysis (Cumulative Spend Share & Repeat Buyer Mix)
+* **SQL Constructs:** Star-schema join (`fct_order_items` $\bowtie$ `dim_customers`), conditional repeat-buyer filtering, CTE (`state_summary`), and cumulative `SUM(gross_spend_brl) OVER (ORDER BY gross_spend_brl DESC ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW)`.
+* **Key Measures & Findings:**
+  * Across all **27 Brazilian states**, demand is heavily concentrated in the Southeast and South: **São Paulo (`SP`)** alone accounts for **33.86%** of gross spend (**R$ 546,773.05** across 3,660 orders and 3,584 unique buyers).
+  * Together, the top three states—**`SP` (33.86%)**, **`RJ` (14.35%)**, and **`MG` (11.27%)**—generate **59.48%** of total revenue, and the top seven states (`SP`, `RJ`, `MG`, `RS`, `PR`, `SC`, `BA`) account for **79.65%** of cumulative spend (classic 80/20 Pareto concentration).
+  * Repeat-buyer orders (`is_repeat_buyer = TRUE`) are concentrated in core metropolitan markets (`154` in `SP`, `62` in `RJ`, `52` in `MG`), whereas remote northern states (`RR` at 0.07% share, `AP` at 0.15%) exhibit minimal order volume.
+
+---
+
+## 4. Query Execution Plan & Performance Note (`EXPLAIN (ANALYZE, BUFFERS)`)
+
+### 4.1 Benchmark Setup & Target Query
+
+We evaluated `sql/explain_benchmark.sql`, which joins `fct_order_items`, `dim_products`, and `dim_sellers` to compute Q1 2017 (`2017-01-01` to `2017-03-31`) delivered order counts, item counts, total revenue, and average delivery duration by seller state for the `beleza_saude` category:
+
+```sql
+SELECT
+    p.product_category_name,
+    s.seller_state,
+    COUNT(DISTINCT f.order_id) AS orders_cnt,
+    COUNT(*) AS items_cnt,
+    ROUND(SUM(f.item_price), 2) AS total_price,
+    ROUND(AVG(f.actual_delivery_days), 2) AS avg_delivery_days
+FROM analytics_marts.fct_order_items AS f
+INNER JOIN analytics_marts.dim_products AS p
+    ON f.product_id = p.product_id
+INNER JOIN analytics_marts.dim_sellers AS s
+    ON f.seller_id = s.seller_id
+WHERE f.order_status = 'delivered'
+  AND f.order_purchase_date BETWEEN DATE '2017-01-01' AND DATE '2017-03-31'
+  AND p.product_category_name = 'beleza_saude'
+GROUP BY p.product_category_name, s.seller_state
+ORDER BY total_price DESC;
+```
+
+* **Relation Sizes Analyzed (`ANALYZE` run prior to each phase):**
+  * `analytics_marts.fct_order_items`: **11,192 rows** (340 8-kB heap pages $\approx$ 2.72 MB)
+  * `analytics_marts.dim_products`: **5,253 rows** (73 8-kB heap pages $\approx$ 584 kB)
+  * `analytics_marts.dim_sellers`: **890 rows** (16 8-kB heap pages $\approx$ 128 kB)
+* **Comparison Strategy (`scripts/run_explain_benchmark.py`):**
+  * **Version 1 (Baseline):** No secondary indexes on `analytics_marts` tables.
+  * **Version 2 (Composite Covering Indexes):** Added `idx_dim_products_category ON dim_products (product_category_name, product_id)` and `idx_fct_items_status_date_prod ON fct_order_items (order_status, order_purchase_date, product_id) INCLUDE (seller_id, order_id, item_price, actual_delivery_days)`, followed by `ANALYZE`. Both versions returned the exact same **9 result rows**.
+
+### 4.2 Execution Time Summary (3 Runs per Version)
+
+| Run # | Version 1: Baseline (ms) | Version 2: Indexed (ms) | Buffer Hits (V1 $\rightarrow$ V2) | Returned Rows |
+| :--- | :---: | :---: | :---: | :---: |
+| **Run 1** | `2.012 ms` | `1.865 ms` | `429` $\rightarrow$ `362` pages | `9` (identical) |
+| **Run 2** | `1.889 ms` | `1.793 ms` | `429` $\rightarrow$ `362` pages | `9` (identical) |
+| **Run 3** | `1.898 ms` | `1.741 ms` | `429` $\rightarrow$ `362` pages | `9` (identical) |
+| **Average** | **`1.933 ms`** | **`1.800 ms`** | **$-67$ buffer hits ($-15.6\%$)** | **`9` (verified)** |
+
+### 4.3 Full Execution Plans (`EXPLAIN (ANALYZE, BUFFERS)` — Run 3)
+
+#### Version 1 Plan (Baseline — No Mart Indexes)
+```text
+Sort  (cost=765.42..765.46 rows=19 width=98) (actual time=1.856..1.857 rows=9 loops=1)
+  Sort Key: (round(sum(f.item_price), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=429
+  ->  GroupAggregate  (cost=759.31..765.01 rows=19 width=98) (actual time=1.784..1.852 rows=9 loops=1)
+        Group Key: s.seller_state
+        Buffers: shared hit=429
+        ->  Sort  (cost=759.31..760.19 rows=355 width=63) (actual time=1.780..1.790 rows=444 loops=1)
+              Sort Key: s.seller_state, f.order_id
+              Sort Method: quicksort  Memory: 63kB
+              Buffers: shared hit=429
+              ->  Hash Join  (cost=178.83..744.27 rows=355 width=63) (actual time=0.336..1.530 rows=444 loops=1)
+                    Hash Cond: ((f.seller_id)::text = (s.seller_id)::text)
+                    Buffers: shared hit=429
+                    ->  Hash Join  (cost=142.80..703.36 rows=355 width=93) (actual time=0.221..1.354 rows=444 loops=1)
+                          Hash Cond: ((f.product_id)::text = (p.product_id)::text)
+                          Buffers: shared hit=413
+                          ->  Seq Scan on fct_order_items f  (cost=0.00..535.86 rows=5641 width=111) (actual time=0.001..0.788 rows=5668 loops=1)
+                                Filter: ((order_purchase_date >= '2017-01-01'::date) AND (order_purchase_date <= '2017-03-31'::date) AND (order_status = 'delivered'::text))
+                                Rows Removed by Filter: 5524
+                                Buffers: shared hit=340
+                          ->  Hash  (cost=138.66..138.66 rows=331 width=48) (actual time=0.213..0.213 rows=331 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 34kB
+                                Buffers: shared hit=73
+                                ->  Seq Scan on dim_products p  (cost=0.00..138.66 rows=331 width=48) (actual time=0.001..0.185 rows=331 loops=1)
+                                      Filter: (product_category_name = 'beleza_saude'::text)
+                                      Rows Removed by Filter: 4922
+                                      Buffers: shared hit=73
+                    ->  Hash  (cost=24.90..24.90 rows=890 width=36) (actual time=0.112..0.112 rows=890 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 68kB
+                          Buffers: shared hit=16
+                          ->  Seq Scan on dim_sellers s  (cost=0.00..24.90 rows=890 width=36) (actual time=0.002..0.046 rows=890 loops=1)
+                                Buffers: shared hit=16
+Planning Time: 0.102 ms
+Execution Time: 1.898 ms
+```
+
+#### Version 2 Plan (With Composite Covering Indexes)
+```text
+Sort  (cost=648.83..648.88 rows=19 width=98) (actual time=1.702..1.703 rows=9 loops=1)
+  Sort Key: (round(sum(f.item_price), 2)) DESC
+  Sort Method: quicksort  Memory: 25kB
+  Buffers: shared hit=362
+  ->  GroupAggregate  (cost=642.72..648.42 rows=19 width=98) (actual time=1.631..1.698 rows=9 loops=1)
+        Group Key: s.seller_state
+        Buffers: shared hit=362
+        ->  Sort  (cost=642.72..643.61 rows=355 width=63) (actual time=1.628..1.638 rows=444 loops=1)
+              Sort Key: s.seller_state, f.order_id
+              Sort Method: quicksort  Memory: 63kB
+              Buffers: shared hit=362
+              ->  Hash Join  (cost=62.24..627.68 rows=355 width=63) (actual time=0.173..1.373 rows=444 loops=1)
+                    Hash Cond: ((f.seller_id)::text = (s.seller_id)::text)
+                    Buffers: shared hit=362
+                    ->  Hash Join  (cost=26.21..586.78 rows=355 width=93) (actual time=0.058..1.199 rows=444 loops=1)
+                          Hash Cond: ((f.product_id)::text = (p.product_id)::text)
+                          Buffers: shared hit=346
+                          ->  Seq Scan on fct_order_items f  (cost=0.00..535.86 rows=5641 width=111) (actual time=0.001..0.791 rows=5668 loops=1)
+                                Filter: ((order_purchase_date >= '2017-01-01'::date) AND (order_purchase_date <= '2017-03-31'::date) AND (order_status = 'delivered'::text))
+                                Rows Removed by Filter: 5524
+                                Buffers: shared hit=340
+                          ->  Hash  (cost=22.07..22.07 rows=331 width=48) (actual time=0.053..0.053 rows=331 loops=1)
+                                Buckets: 1024  Batches: 1  Memory Usage: 34kB
+                                Buffers: shared hit=6
+                                ->  Index Only Scan using idx_dim_products_category on dim_products p  (cost=0.28..22.07 rows=331 width=48) (actual time=0.009..0.028 rows=331 loops=1)
+                                      Index Cond: (product_category_name = 'beleza_saude'::text)
+                                      Heap Fetches: 0
+                                      Buffers: shared hit=6
+                    ->  Hash  (cost=24.90..24.90 rows=890 width=36) (actual time=0.111..0.111 rows=890 loops=1)
+                          Buckets: 1024  Batches: 1  Memory Usage: 68kB
+                          Buffers: shared hit=16
+                          ->  Seq Scan on dim_sellers s  (cost=0.00..24.90 rows=890 width=36) (actual time=0.002..0.046 rows=890 loops=1)
+                                Buffers: shared hit=16
+Planning Time: 0.105 ms
+Execution Time: 1.741 ms
+```
+
+### 4.4 Plan Interpretation, Caching & Small-Data Limitations
+
+1. **Scan and Join Operators:**
+   * In **Version 1**, PostgreSQL performs full sequential scans across all three tables (`Seq Scan` on `fct_order_items` [340 pages], `dim_products` [73 pages], and `dim_sellers` [16 pages]), builds two compact in-memory hash tables (`34 kB` for `dim_products` and `68 kB` for `dim_sellers`, each fitting in `1 batch`), executes two `Hash Join` stages, sorts the 444 matched rows on `(s.seller_state, f.order_id)` to compute `COUNT(DISTINCT f.order_id)`, and aggregates via `GroupAggregate`.
+   * In **Version 2**, the planner replaces the `Seq Scan` on `dim_products` (which previously discarded 4,922 of 5,253 rows) with an **`Index Only Scan` on `idx_dim_products_category`** (`Heap Fetches: 0`), cutting `dim_products` buffer reads from **73 pages down to 6 pages** (`-91.8%` I/O on that table) and dropping that sub-plan's cost from `138.66` to `22.07`.
+   * Notably, PostgreSQL **intentionally retains `Seq Scan` on `fct_order_items`** even though `idx_fct_items_status_date_prod` exists. Because the Q1 2017 delivered predicate matches **5,668 out of 11,192 rows (50.6% selectivity)**, PostgreSQL's cost-based optimizer recognizes that scanning 340 contiguous heap pages sequentially is cheaper than traversing a B-tree index for over half the table.
+2. **Estimated vs. Actual Row Counts:**
+   * After running `ANALYZE`, PostgreSQL's cardinality estimates closely match reality:
+     * `dim_products` filter (`product_category_name = 'beleza_saude'`): estimated **331 rows** vs. actual **331 rows** (exact).
+     * `fct_order_items` filter: estimated **5,641 rows** vs. actual **5,668 rows** (`0.48%` variance).
+     * Joined stream before aggregation: estimated **355 rows** vs. actual **444 rows** (because `beleza_saude` items appear slightly more frequently in Q1 2017 than uniform independence assumes).
+     * Final grouped states: estimated **19 groups** vs. actual **9 seller states**.
+3. **Buffer Caching Behavior Across Runs:**
+   * Every `EXPLAIN (ANALYZE, BUFFERS)` plan reports `Buffers: shared hit=429` (Version 1) and `Buffers: shared hit=362` (Version 2) with **zero `shared read` disk blocks**. Because the entire mart schema (`~3.4 MB`) resides comfortably inside PostgreSQL's `shared_buffers` (128 MB default), all page fetches are served directly from RAM, yielding sub-2ms execution times and minor run-to-run variance (`2.012 ms` $\rightarrow$ `1.889 ms` $\rightarrow$ `1.898 ms` in Version 1; `1.865 ms` $\rightarrow$ `1.793 ms` $\rightarrow$ `1.741 ms` in Version 2).
+4. **Small-Data Limitations:**
+   * On the deterministic 10,000-order subset (`11,192` line items), total execution time improves modestly from **1.933 ms** to **1.800 ms** (`-6.9%` wall-clock time, `-15.6%` buffer hits) because CPU sorting (`quicksort` for `COUNT(DISTINCT order_id)` and final `ORDER BY`) dominates once I/O is entirely memory-resident. In a production Olist warehouse scaled to 10M+ line items spanning multiple years (where a single quarter represents $<5\%$ selectivity and tables exceed RAM), `idx_fct_items_status_date_prod` would switch from `Seq Scan` to an `Index Only Scan`, avoiding millions of disk page reads.
+</file>
+
+<file path="scripts/run_explain_benchmark.py">
+import os
+import re
+from pathlib import Path
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
+
+load_dotenv()
+url = (
+    f"postgresql+psycopg2://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
+    f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '5432')}/{os.environ['DB_NAME']}"
+)
+engine = create_engine(url, future=True)
+
+QUERY = Path("sql/explain_benchmark.sql").read_text()
+
+
+def run_three_times(conn, label: str):
+    print(f"\n==================== {label} ====================")
+    times = []
+    rows_snapshot = None
+    last_plan = ""
+    for run in range(1, 4):
+        result_rows = conn.execute(text(QUERY)).fetchall()
+        if rows_snapshot is None:
+            rows_snapshot = result_rows
+        else:
+            assert result_rows == rows_snapshot, "Result mismatch across runs!"
+
+        plan_lines = [r[0] for r in conn.execute(text(f"EXPLAIN (ANALYZE, BUFFERS) {QUERY}")).fetchall()]
+        last_plan = "\n".join(plan_lines)
+        m = re.search(r"Execution Time:\s+([0-9.]+)\s+ms", last_plan)
+        exec_ms = float(m.group(1)) if m else -1.0
+        times.append(exec_ms)
+        print(f"Run {run} Execution Time: {exec_ms:.3f} ms")
+    print(f"Average Execution Time: {sum(times)/len(times):.3f} ms | Returned Rows: {len(rows_snapshot)}")
+    print("\n--- Full Plan (Run 3) ---")
+    print(last_plan)
+    return rows_snapshot, times
+
+
+with engine.begin() as conn:
+    conn.execute(text("DROP INDEX IF EXISTS analytics_marts.idx_fct_items_status_date_prod;"))
+    conn.execute(text("DROP INDEX IF EXISTS analytics_marts.idx_dim_products_category;"))
+    conn.execute(text("ANALYZE analytics_marts.fct_order_items;"))
+    conn.execute(text("ANALYZE analytics_marts.dim_products;"))
+    conn.execute(text("ANALYZE analytics_marts.dim_sellers;"))
+
+with engine.connect() as conn:
+    rows_v1, times_v1 = run_three_times(conn, "VERSION 1: BASELINE (NO MART INDEXES)")
+
+with engine.begin() as conn:
+    conn.execute(text("""
+        CREATE INDEX idx_fct_items_status_date_prod
+        ON analytics_marts.fct_order_items (order_status, order_purchase_date, product_id)
+        INCLUDE (seller_id, order_id, item_price, actual_delivery_days);
+    """))
+    conn.execute(text("""
+        CREATE INDEX idx_dim_products_category
+        ON analytics_marts.dim_products (product_category_name, product_id);
+    """))
+    conn.execute(text("ANALYZE analytics_marts.fct_order_items;"))
+    conn.execute(text("ANALYZE analytics_marts.dim_products;"))
+
+with engine.connect() as conn:
+    rows_v2, times_v2 = run_three_times(conn, "VERSION 2: COMPOSITE COVERING INDEXES")
+
+assert rows_v1 == rows_v2, "ERROR: Version 1 and Version 2 query results differ!"
+print("\nVERIFIED: Version 1 and Version 2 produced 100% identical result sets.")
+</file>
+
+<file path="scripts/test_dbt_failure_demo.sh">
+#!/usr/bin/env bash
+set -euo pipefail
+
+echo "=== 1. Baseline: verify dbt build passes on valid data ==="
+uv run dbt build --project-dir dbt --profiles-dir dbt
+
+echo "=== 2. Insert deliberate invalid row (unknown order_status='corrupted_status') ==="
+docker compose exec -T postgres psql -U "${DB_USER:-postgres}" -d "${DB_NAME:-olist_db}" <<'SQL'
+ALTER TABLE public.orders DROP CONSTRAINT chk_order_status;
+INSERT INTO public.customer_accounts (customer_unique_id)
+VALUES ('bad_unique_999999999999999999999') ON CONFLICT DO NOTHING;
+INSERT INTO public.customers (customer_id, customer_unique_id, zip_code_prefix)
+SELECT 'bad_cust_99999999999999999999999', 'bad_unique_999999999999999999999', zip_code_prefix
+FROM public.locations LIMIT 1
+ON CONFLICT DO NOTHING;
+INSERT INTO public.orders (
+    order_id, customer_id, order_status, order_purchase_timestamp, order_estimated_delivery_date
+) VALUES (
+    'bad_test_order_99999999999999999',
+    'bad_cust_99999999999999999999999',
+    'corrupted_status',
+    TIMESTAMP '2017-01-01 00:00:00',
+    TIMESTAMP '2017-01-10 00:00:00'
+) ON CONFLICT DO NOTHING;
+INSERT INTO public.order_items (
+    order_id, order_item_id, product_id, seller_id, shipping_limit_date, price, freight_value
+)
+SELECT
+    'bad_test_order_99999999999999999', 1, p.product_id, s.seller_id,
+    TIMESTAMP '2017-01-05 00:00:00', 50.00, 10.00
+FROM public.products p CROSS JOIN public.sellers s LIMIT 1;
+SQL
+
+echo "=== 3. Run dbt build (expecting accepted_values test failure) ==="
+if uv run dbt build --project-dir dbt --profiles-dir dbt; then
+    echo "ERROR: Expected dbt test to fail!"
+    exit 1
+else
+    echo "SUCCESS: dbt caught the deliberate invalid row as expected."
+fi
+
+echo "=== 4. Clean up invalid fixture and restore DDL constraint ==="
+docker compose exec -T postgres psql -U "${DB_USER:-postgres}" -d "${DB_NAME:-olist_db}" <<'SQL'
+DELETE FROM public.orders WHERE order_id = 'bad_test_order_99999999999999999';
+DELETE FROM public.customers WHERE customer_id = 'bad_cust_99999999999999999999999';
+DELETE FROM public.customer_accounts WHERE customer_unique_id = 'bad_unique_999999999999999999999';
+ALTER TABLE public.orders ADD CONSTRAINT chk_order_status CHECK (
+    order_status IN ('created', 'approved', 'invoiced', 'processing', 'shipped', 'delivered', 'unavailable', 'canceled')
+);
+SQL
+
+echo "=== 5. Re-run dbt build to confirm full recovery ==="
+uv run dbt build --project-dir dbt --profiles-dir dbt
+</file>
+
+<file path="sql/analytics.sql">
+-- ============================================================================
+-- Query 1: Monthly Category Revenue, Freight Share & Month-over-Month Growth
+-- Uses: Star-schema joins, aggregation, CTE, and LAG() window function
+-- ============================================================================
+WITH monthly_category_sales AS (
+    SELECT
+        d.year_month,
+        p.product_category_name,
+        COUNT(DISTINCT f.order_id) AS order_count,
+        COUNT(*) AS units_sold,
+        ROUND(SUM(f.item_price), 2) AS product_revenue_brl,
+        ROUND(SUM(f.freight_value), 2) AS freight_revenue_brl,
+        ROUND(SUM(f.freight_value) / NULLIF(SUM(f.total_item_amount), 0) * 100, 2) AS freight_share_pct
+    FROM analytics_marts.fct_order_items AS f
+    INNER JOIN analytics_marts.dim_products AS p
+        ON f.product_id = p.product_id
+    INNER JOIN analytics_marts.dim_date AS d
+        ON f.order_purchase_date = d.date_day
+    WHERE f.order_status NOT IN ('canceled', 'unavailable')
+    GROUP BY d.year_month, p.product_category_name
+)
+
+SELECT
+    year_month,
+    product_category_name,
+    order_count,
+    units_sold,
+    product_revenue_brl,
+    freight_share_pct,
+    LAG(product_revenue_brl) OVER (
+        PARTITION BY product_category_name
+        ORDER BY year_month
+    ) AS prev_month_revenue_brl,
+    ROUND(
+        (product_revenue_brl - LAG(product_revenue_brl) OVER (
+            PARTITION BY product_category_name
+            ORDER BY year_month
+        )) / NULLIF(LAG(product_revenue_brl) OVER (
+            PARTITION BY product_category_name
+            ORDER BY year_month
+        ), 0) * 100,
+        2
+    ) AS mom_revenue_growth_pct
+FROM monthly_category_sales
+ORDER BY year_month DESC, product_revenue_brl DESC
+LIMIT 25;
+
+-- ============================================================================
+-- Query 2: Top Sellers per State by GMV & On-Time Delivery Rate
+-- Uses: Star-schema joins, conditional aggregation, CTE, and RANK() window function
+-- ============================================================================
+WITH seller_performance AS (
+    SELECT
+        s.seller_state,
+        s.seller_city,
+        s.seller_id,
+        COUNT(DISTINCT f.order_id) AS delivered_orders,
+        COUNT(*) AS items_fulfilled,
+        ROUND(SUM(f.item_price), 2) AS total_gmv_brl,
+        ROUND(AVG(f.actual_delivery_days), 2) AS avg_delivery_days,
+        ROUND(
+            COUNT(*) FILTER (WHERE f.is_delivered_on_time IS TRUE)::NUMERIC
+            / NULLIF(COUNT(*) FILTER (WHERE f.is_delivered_on_time IS NOT NULL), 0) * 100,
+            2
+        ) AS on_time_delivery_pct
+    FROM analytics_marts.fct_order_items AS f
+    INNER JOIN analytics_marts.dim_sellers AS s
+        ON f.seller_id = s.seller_id
+    WHERE f.order_status = 'delivered'
+    GROUP BY s.seller_state, s.seller_city, s.seller_id
+    HAVING COUNT(DISTINCT f.order_id) >= 5
+),
+
+ranked_sellers AS (
+    SELECT
+        seller_state,
+        seller_city,
+        seller_id,
+        delivered_orders,
+        items_fulfilled,
+        total_gmv_brl,
+        avg_delivery_days,
+        on_time_delivery_pct,
+        RANK() OVER (
+            PARTITION BY seller_state
+            ORDER BY total_gmv_brl DESC
+        ) AS state_gmv_rank
+    FROM seller_performance
+)
+
+SELECT
+    seller_state,
+    state_gmv_rank,
+    seller_city,
+    seller_id,
+    delivered_orders,
+    total_gmv_brl,
+    avg_delivery_days,
+    on_time_delivery_pct
+FROM ranked_sellers
+WHERE state_gmv_rank <= 3
+ORDER BY seller_state ASC, state_gmv_rank ASC;
+
+-- ============================================================================
+-- Query 3: Customer State Pareto Analysis (Cumulative GMV Share & Repeat Buyer Mix)
+-- Uses: Multi-dimension joins, CTE, and cumulative SUM() OVER window function
+-- ============================================================================
+WITH state_summary AS (
+    SELECT
+        c.customer_state,
+        COUNT(DISTINCT c.customer_unique_id) AS unique_buyers,
+        COUNT(DISTINCT f.order_id) AS total_orders,
+        COUNT(DISTINCT f.order_id) FILTER (WHERE c.is_repeat_buyer) AS repeat_buyer_orders,
+        ROUND(SUM(f.total_item_amount), 2) AS gross_spend_brl
+    FROM analytics_marts.fct_order_items AS f
+    INNER JOIN analytics_marts.dim_customers AS c
+        ON f.customer_id = c.customer_id
+    WHERE f.order_status NOT IN ('canceled', 'unavailable')
+    GROUP BY c.customer_state
+)
+
+SELECT
+    customer_state,
+    unique_buyers,
+    total_orders,
+    repeat_buyer_orders,
+    gross_spend_brl,
+    ROUND(
+        gross_spend_brl / SUM(gross_spend_brl) OVER () * 100,
+        2
+    ) AS pct_of_total_spend,
+    ROUND(
+        SUM(gross_spend_brl) OVER (
+            ORDER BY gross_spend_brl DESC
+            ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW
+        ) / SUM(gross_spend_brl) OVER () * 100,
+        2
+    ) AS cumulative_spend_pct
+FROM state_summary
+ORDER BY gross_spend_brl DESC;
+</file>
+
+<file path="sql/explain_benchmark.sql">
+SELECT
+    p.product_category_name,
+    s.seller_state,
+    COUNT(DISTINCT f.order_id) AS orders_cnt,
+    COUNT(*) AS items_cnt,
+    ROUND(SUM(f.item_price), 2) AS total_price,
+    ROUND(AVG(f.actual_delivery_days), 2) AS avg_delivery_days
+FROM analytics_marts.fct_order_items AS f
+INNER JOIN analytics_marts.dim_products AS p
+    ON f.product_id = p.product_id
+INNER JOIN analytics_marts.dim_sellers AS s
+    ON f.seller_id = s.seller_id
+WHERE
+    f.order_status = 'delivered'
+    AND f.order_purchase_date BETWEEN DATE '2017-01-01' AND DATE '2017-03-31'
+    AND p.product_category_name = 'beleza_saude'
+GROUP BY p.product_category_name, s.seller_state
+ORDER BY total_price DESC;
+</file>
+
+<file path="sql/readonly_role.sql">
+-- ============================================================================
+-- EAS 550 Phase 3: Least-Privilege Read-Only Role for FastAPI Analytical Service
+-- Note: In production (Neon/Render/Supabase), immediately rotate password via:
+--   ALTER ROLE olist_reader WITH PASSWORD '<strong-generated-secret>';
+-- ============================================================================
+
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'olist_reader') THEN
+        CREATE ROLE olist_reader LOGIN PASSWORD 'changeme_readonly';
+    END IF;
+END
+$$;
+
+REVOKE ALL ON SCHEMA public FROM olist_reader;
+REVOKE ALL ON ALL TABLES IN SCHEMA public FROM olist_reader;
+
+REVOKE ALL ON SCHEMA analytics_staging FROM olist_reader;
+REVOKE ALL ON ALL TABLES IN SCHEMA analytics_staging FROM olist_reader;
+
+GRANT USAGE ON SCHEMA analytics_marts TO olist_reader;
+REVOKE ALL ON ALL TABLES IN SCHEMA analytics_marts FROM olist_reader;
+
+GRANT SELECT ON
+analytics_marts.fct_order_items,
+analytics_marts.dim_products,
+analytics_marts.dim_sellers,
+analytics_marts.dim_customers,
+analytics_marts.dim_date
+TO olist_reader;
+</file>
+
+<file path="src/ingest.py">
+import hashlib
+import logging
+import os
+from pathlib import Path
+from typing import Dict, Tuple
+
+import pandas as pd
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
+from sqlalchemy.dialects.postgresql import insert
+from sqlalchemy.engine import Engine
+
+logging.basicConfig(
+    level=logging.INFO,
+    format="%(asctime)s [%(levelname)s] %(message)s",
+)
+logger = logging.getLogger(__name__)
+
+
+def get_engine() -> Engine:
+    load_dotenv()
+    user = os.environ["DB_USER"]
+    password = os.environ["DB_PASSWORD"]
+    host = os.environ.get("DB_HOST", "localhost")
+    port = os.environ.get("DB_PORT", "5432")
+    dbname = os.environ["DB_NAME"]
+    url = f"postgresql+psycopg2://{user}:{password}@{host}:{port}/{dbname}"
+    return create_engine(url, future=True)
+
+
+def compute_sha256(filepath: Path) -> str:
+    sha256 = hashlib.sha256()
+    with open(filepath, "rb") as f:
+        for chunk in iter(lambda: f.read(65536), b""):
+            sha256.update(chunk)
+    return sha256.hexdigest()
+
+
+def load_and_subset_raw_data(data_dir: Path, order_limit: int) -> Dict[str, pd.DataFrame]:
+    files = {
+        "orders": data_dir / "olist_orders_dataset.csv",
+        "customers": data_dir / "olist_customers_dataset.csv",
+        "order_items": data_dir / "olist_order_items_dataset.csv",
+        "products": data_dir / "olist_products_dataset.csv",
+        "sellers": data_dir / "olist_sellers_dataset.csv",
+    }
+
+    logger.info("=== Source File Checksums (SHA-256) ===")
+    for name, path in files.items():
+        if not path.exists():
+            raise FileNotFoundError(f"Missing required CSV: {path}")
+        logger.info(f"  {path.name}: {compute_sha256(path)}")
+
+    # 1. Read Orders and apply deterministic subsetting rule
+    orders_raw = pd.read_csv(files["orders"], dtype=str)
+    logger.info(f"Raw orders count: {len(orders_raw):,}")
+
+    # Parse timestamps for deterministic sorting & validation
+    ts_cols = [
+        "order_purchase_timestamp",
+        "order_approved_at",
+        "order_delivered_carrier_date",
+        "order_delivered_customer_date",
+        "order_estimated_delivery_date",
+    ]
+    for col in ts_cols:
+        orders_raw[col] = pd.to_datetime(orders_raw[col], errors="coerce")
+
+    # Drop orders missing mandatory PK, FK, or purchase/estimated timestamps
+    invalid_orders = orders_raw[
+        orders_raw["order_id"].isna()
+        | orders_raw["customer_id"].isna()
+        | orders_raw["order_purchase_timestamp"].isna()
+        | orders_raw["order_estimated_delivery_date"].isna()
+    ]
+    if len(invalid_orders) > 0:
+        logger.warning(f"Rejected {len(invalid_orders)} orders due to missing mandatory keys/timestamps.")
+    orders_clean = orders_raw.dropna(
+        subset=["order_id", "customer_id", "order_purchase_timestamp", "order_estimated_delivery_date"]
+    ).drop_duplicates(subset=["order_id"])
+
+    # Deterministic selection: earliest N orders sorted by (order_purchase_timestamp, order_id)
+    orders_subset = (
+        orders_clean.sort_values(["order_purchase_timestamp", "order_id"], ascending=[True, True])
+        .head(order_limit)
+        .copy()
+    )
+    valid_order_ids = set(orders_subset["order_id"])
+    valid_customer_ids = set(orders_subset["customer_id"])
+    logger.info(f"Selected deterministic subset: {len(orders_subset):,} orders.")
+
+    # 2. Filter Order Items to match selected orders
+    items_raw = pd.read_csv(files["order_items"], dtype=str)
+    items_sub = items_raw[items_raw["order_id"].isin(valid_order_ids)].copy()
+
+    items_sub["order_item_id"] = pd.to_numeric(items_sub["order_item_id"], errors="coerce")
+    items_sub["price"] = pd.to_numeric(items_sub["price"], errors="coerce")
+    items_sub["freight_value"] = pd.to_numeric(items_sub["freight_value"], errors="coerce")
+    items_sub["shipping_limit_date"] = pd.to_datetime(items_sub["shipping_limit_date"], errors="coerce")
+
+    before_item_clean = len(items_sub)
+    items_sub = items_sub.dropna(
+        subset=["order_id", "order_item_id", "product_id", "seller_id", "shipping_limit_date", "price", "freight_value"]
+    )
+    items_sub = items_sub[(items_sub["price"] >= 0) & (items_sub["freight_value"] >= 0) & (items_sub["order_item_id"] >= 1)]
+    items_sub["order_item_id"] = items_sub["order_item_id"].astype(int)
+    items_sub = items_sub.drop_duplicates(subset=["order_id", "order_item_id"])
+    logger.info(
+        f"Order items in subset: {len(items_sub):,} (rejected {before_item_clean - len(items_sub)} invalid/duplicate rows)"
+    )
+
+    valid_product_ids = set(items_sub["product_id"])
+    valid_seller_ids = set(items_sub["seller_id"])
+
+    # 3. Filter & clean Customers
+    cust_raw = pd.read_csv(files["customers"], dtype=str)
+    cust_sub = cust_raw[cust_raw["customer_id"].isin(valid_customer_ids)].drop_duplicates(subset=["customer_id"]).copy()
+    cust_sub["zip_code_prefix"] = cust_sub["customer_zip_code_prefix"].str.strip().str.zfill(5)
+    cust_sub["city"] = cust_sub["customer_city"].str.strip().str.lower()
+    cust_sub["state"] = cust_sub["customer_state"].str.strip().str.upper()
+
+    # 4. Filter & clean Sellers
+    sell_raw = pd.read_csv(files["sellers"], dtype=str)
+    sell_sub = sell_raw[sell_raw["seller_id"].isin(valid_seller_ids)].drop_duplicates(subset=["seller_id"]).copy()
+    sell_sub["zip_code_prefix"] = sell_sub["seller_zip_code_prefix"].str.strip().str.zfill(5)
+    sell_sub["city"] = sell_sub["seller_city"].str.strip().str.lower()
+    sell_sub["state"] = sell_sub["seller_state"].str.strip().str.upper()
+
+    # 5. Filter & clean Products
+    prod_raw = pd.read_csv(files["products"], dtype=str)
+    prod_sub = prod_raw[prod_raw["product_id"].isin(valid_product_ids)].drop_duplicates(subset=["product_id"]).copy()
+
+    missing_cats = prod_sub["product_category_name"].isna().sum()
+    prod_sub["product_category_name"] = prod_sub["product_category_name"].fillna("uncategorized").str.strip()
+    logger.info(f"Products in subset: {len(prod_sub):,} (imputed {missing_cats} missing categories as 'uncategorized')")
+
+    int_cols = [
+        "product_name_lenght",
+        "product_description_lenght",
+        "product_photos_qty",
+        "product_weight_g",
+        "product_length_cm",
+        "product_height_cm",
+        "product_width_cm",
+    ]
+    for col in int_cols:
+        prod_sub[col] = pd.to_numeric(prod_sub[col], errors="coerce")
+        # Negative dimensions/weights are physically impossible -> set to None
+        prod_sub.loc[prod_sub[col] < 0, col] = None
+
+    prod_sub = prod_sub.rename(
+        columns={
+            "product_name_lenght": "product_name_length",
+            "product_description_lenght": "product_description_length",
+        }
+    )
+
+    # 6. Build Canonical Locations Lookup (deduplicated by zip_code_prefix)
+    loc_cust = cust_sub[["zip_code_prefix", "city", "state"]]
+    loc_sell = sell_sub[["zip_code_prefix", "city", "state"]]
+    locations = (
+        pd.concat([loc_cust, loc_sell], ignore_index=True)
+        .dropna(subset=["zip_code_prefix", "city", "state"])
+        .sort_values(["zip_code_prefix", "city", "state"])
+        .drop_duplicates(subset=["zip_code_prefix"], keep="first")
+    )
+
+    # 7. Build Customer Accounts Lookup
+    customer_accounts = cust_sub[["customer_unique_id"]].dropna().drop_duplicates()
+
+    # Verify referential completeness before DB load
+    orders_subset = orders_subset[orders_subset["customer_id"].isin(set(cust_sub["customer_id"]))]
+    items_sub = items_sub[
+        items_sub["order_id"].isin(set(orders_subset["order_id"]))
+        & items_sub["product_id"].isin(set(prod_sub["product_id"]))
+        & items_sub["seller_id"].isin(set(sell_sub["seller_id"]))
+    ]
+
+    return {
+        "locations": locations,
+        "customer_accounts": customer_accounts,
+        "customers": cust_sub[["customer_id", "customer_unique_id", "zip_code_prefix"]],
+        "sellers": sell_sub[["seller_id", "zip_code_prefix"]],
+        "products": prod_sub[
+            [
+                "product_id",
+                "product_category_name",
+                "product_name_length",
+                "product_description_length",
+                "product_photos_qty",
+                "product_weight_g",
+                "product_length_cm",
+                "product_height_cm",
+                "product_width_cm",
+            ]
+        ],
+        "orders": orders_subset[
+            [
+                "order_id",
+                "customer_id",
+                "order_status",
+                "order_purchase_timestamp",
+                "order_approved_at",
+                "order_delivered_carrier_date",
+                "order_delivered_customer_date",
+                "order_estimated_delivery_date",
+            ]
+        ],
+        "order_items": items_sub[
+            [
+                "order_id",
+                "order_item_id",
+                "product_id",
+                "seller_id",
+                "shipping_limit_date",
+                "price",
+                "freight_value",
+            ]
+        ],
+    }
+
+
+def df_to_records(df: pd.DataFrame) -> list[dict]:
+    # Convert Pandas NaT / NaN to Python None for SQLAlchemy/psycopg2
+    cleaned = df.astype(object).where(pd.notnull(df), None)
+    return cleaned.to_dict(orient="records")
+
+
+def upsert_table(conn, table_name: str, records: list[dict], pk_cols: list[str], chunk_size: int = 2000) -> int:
+    if not records:
+        return 0
+    from sqlalchemy import MetaData, Table
+
+    metadata = MetaData()
+    table = Table(table_name, metadata, autoload_with=conn)
+    non_pk_cols = [c.name for c in table.columns if c.name not in pk_cols]
+
+    total = 0
+    for i in range(0, len(records), chunk_size):
+        batch = records[i : i + chunk_size]
+        stmt = insert(table).values(batch)
+        if non_pk_cols:
+            update_dict = {col: getattr(stmt.excluded, col) for col in non_pk_cols}
+            stmt = stmt.on_conflict_do_update(index_elements=pk_cols, set_=update_dict)
+        else:
+            stmt = stmt.on_conflict_do_nothing(index_elements=pk_cols)
+        conn.execute(stmt)
+        total += len(batch)
+    return total
+
+
+def main() -> None:
+    load_dotenv()
+    data_dir = Path(os.environ.get("DATA_DIR", "./data/raw"))
+    order_limit = int(os.environ.get("SUBSET_ORDER_LIMIT", "10000"))
+
+    engine = get_engine()
+    frames = load_and_subset_raw_data(data_dir, order_limit)
+
+    load_plan: list[Tuple[str, list[str]]] = [
+        ("locations", ["zip_code_prefix"]),
+        ("customer_accounts", ["customer_unique_id"]),
+        ("customers", ["customer_id"]),
+        ("sellers", ["seller_id"]),
+        ("products", ["product_id"]),
+        ("orders", ["order_id"]),
+        ("order_items", ["order_id", "order_item_id"]),
+    ]
+
+    logger.info("=== Executing Transactional Idempotent Upsert ===")
+    with engine.begin() as conn:
+        for table_name, pk_cols in load_plan:
+            records = df_to_records(frames[table_name])
+            count = upsert_table(conn, table_name, records, pk_cols)
+            logger.info(f"  Upserted {count:,} rows into '{table_name}'")
+
+    logger.info("Ingestion completed successfully.")
+
+
+if __name__ == "__main__":
+    main()
+</file>
+
+<file path="src/verify.py">
+import json
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+from sqlalchemy import create_engine, text
+
+
+def get_engine():
+    load_dotenv()
+    url = (
+        f"postgresql+psycopg2://{os.environ['DB_USER']}:{os.environ['DB_PASSWORD']}"
+        f"@{os.environ.get('DB_HOST', 'localhost')}:{os.environ.get('DB_PORT', '5432')}/{os.environ['DB_NAME']}"
+    )
+    return create_engine(url, future=True)
+
+
+def run_checks(engine) -> dict:
+    results = {}
+    with engine.connect() as conn:
+        # Row counts
+        tables = [
+            "locations",
+            "customer_accounts",
+            "customers",
+            "sellers",
+            "products",
+            "orders",
+            "order_items",
+        ]
+        results["row_counts"] = {
+            t: conn.execute(text(f"SELECT COUNT(*) FROM {t}")).scalar_one() for t in tables
+        }
+
+        # Duplicate checks
+        results["duplicate_violations"] = {
+            "orders": conn.execute(
+                text("SELECT COUNT(*) FROM (SELECT order_id FROM orders GROUP BY order_id HAVING COUNT(*) > 1) x")
+            ).scalar_one(),
+            "order_items": conn.execute(
+                text(
+                    "SELECT COUNT(*) FROM (SELECT order_id, order_item_id FROM order_items "
+                    "GROUP BY order_id, order_item_id HAVING COUNT(*) > 1) x"
+                )
+            ).scalar_one(),
+        }
+
+        # Referential checks
+        results["orphan_violations"] = {
+            "orders_to_customers": conn.execute(
+                text("SELECT COUNT(*) FROM orders o LEFT JOIN customers c ON o.customer_id = c.customer_id WHERE c.customer_id IS NULL")
+            ).scalar_one(),
+            "items_to_orders": conn.execute(
+                text("SELECT COUNT(*) FROM order_items oi LEFT JOIN orders o ON oi.order_id = o.order_id WHERE o.order_id IS NULL")
+            ).scalar_one(),
+            "items_to_products": conn.execute(
+                text("SELECT COUNT(*) FROM order_items oi LEFT JOIN products p ON oi.product_id = p.product_id WHERE p.product_id IS NULL")
+            ).scalar_one(),
+            "items_to_sellers": conn.execute(
+                text("SELECT COUNT(*) FROM order_items oi LEFT JOIN sellers s ON oi.seller_id = s.seller_id WHERE s.seller_id IS NULL")
+            ).scalar_one(),
+        }
+
+        # Aggregate financial & domain-quality fingerprint
+        agg = conn.execute(
+            text(
+                """
+                SELECT
+                    COUNT(*) AS item_rows,
+                    ROUND(SUM(price), 2)::TEXT AS sum_price,
+                    ROUND(SUM(freight_value), 2)::TEXT AS sum_freight,
+                    COUNT(*) FILTER (WHERE price < 0 OR freight_value < 0) AS negative_amounts
+                FROM order_items
+                """
+            )
+        ).mappings().one()
+        results["measure_fingerprint"] = dict(agg)
+
+        # Temporal sanity check: delivered timestamp should not precede purchase timestamp
+        results["temporal_anomalies"] = conn.execute(
+            text(
+                """
+                SELECT COUNT(*) FROM orders
+                WHERE order_delivered_customer_date IS NOT NULL
+                  AND order_delivered_customer_date < order_purchase_timestamp
+                """
+            )
+        ).scalar_one()
+
+    return results
+
+
+if __name__ == "__main__":
+    engine = get_engine()
+    report = run_checks(engine)
+    print(json.dumps(report, indent=2))
+</file>
+
+<file path="tests/test_api.py">
+import pytest
+from fastapi.testclient import TestClient
+from sqlalchemy import text
+from sqlalchemy.exc import OperationalError, ProgrammingError
+
+from app.db import engine, get_db_connection
+from app.main import app
+
+client = TestClient(app)
+
+
+def test_health_and_openapi_docs() -> None:
+    health = client.get("/health")
+    assert health.status_code == 200
+    assert health.json() == {"status": "ok", "database": "connected"}
+
+    docs = client.get("/docs")
+    assert docs.status_code == 200
+
+    schema = client.get("/openapi.json")
+    assert schema.status_code == 200
+    assert "/api/v1/categories/monthly-performance" in schema.json()["paths"]
+
+
+def test_category_performance_filtering_and_validation() -> None:
+    resp = client.get("/api/v1/categories/monthly-performance?limit=5")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["count"] > 0
+    assert len(body["data"]) <= 5
+
+    # Parameter filter dynamically changes SQL result set
+    target_category = body["data"][0]["product_category_name"]
+    filtered = client.get(f"/api/v1/categories/monthly-performance?category={target_category}")
+    assert filtered.status_code == 200
+    assert filtered.json()["count"] >= 1
+    assert all(r["product_category_name"] == target_category for r in filtered.json()["data"])
+
+    # Empty result handled cleanly without errors
+    empty = client.get("/api/v1/categories/monthly-performance?category=does_not_exist_xyz")
+    assert empty.status_code == 200
+    assert empty.json()["count"] == 0
+    assert empty.json()["data"] == []
+    assert empty.json()["message"] is not None
+
+    # Invalid YYYY-MM format returns 422
+    invalid = client.get("/api/v1/categories/monthly-performance?year_month=2017/05")
+    assert invalid.status_code == 422
+
+
+def test_top_sellers_by_state_and_validation() -> None:
+    resp = client.get("/api/v1/sellers/top-by-state?min_orders=1&top_n=2")
+    assert resp.status_code == 200
+    body = resp.json()
+    assert body["count"] > 0
+
+    target_state = body["data"][0]["seller_state"]
+    filtered = client.get(f"/api/v1/sellers/top-by-state?state={target_state}&min_orders=1&top_n=1")
+    assert filtered.status_code == 200
+    assert filtered.json()["count"] >= 1
+    assert all(r["seller_state"] == target_state for r in filtered.json()["data"])
+
+    # Invalid lowercase state code returns 422
+    invalid = client.get("/api/v1/sellers/top-by-state?state=sp")
+    assert invalid.status_code == 422
+
+
+def test_customer_state_pareto_and_empty_threshold() -> None:
+    resp = client.get("/api/v1/customers/state-pareto?min_spend_brl=0")
+    assert resp.status_code == 200
+    assert resp.json()["count"] > 0
+
+    empty = client.get("/api/v1/customers/state-pareto?min_spend_brl=999999999")
+    assert empty.status_code == 200
+    assert empty.json()["count"] == 0
+    assert empty.json()["data"] == []
+
+
+def test_database_error_hides_secrets_and_tracebacks() -> None:
+    def broken_db():
+        raise OperationalError("SELECT 1", {}, Exception("FATAL: password authentication failed for secret_pw_999"))
+
+    app.dependency_overrides[get_db_connection] = broken_db
+    try:
+        resp = client.get("/health")
+        assert resp.status_code == 503
+        text_body = resp.text
+        assert "secret_pw_999" not in text_body
+        assert "Traceback" not in text_body
+    finally:
+        app.dependency_overrides.clear()
+
+
+def test_readonly_role_blocks_raw_schema_and_writes() -> None:
+    with engine.connect() as conn:
+        with pytest.raises(ProgrammingError):
+            conn.execute(text("SELECT COUNT(*) FROM public.orders"))
+        conn.rollback()
+
+        with pytest.raises((ProgrammingError, OperationalError)):
+            conn.execute(text("DELETE FROM analytics_marts.fct_order_items WHERE 1 = 0"))
+        conn.rollback()
+</file>
+
+<file path=".gitignore">
+.env
+.venv/
+__pycache__/
+*.py[cod]
+data/raw/*.csv
+.DS_Store
+</file>
+
+<file path=".python-version">
+3.11
+</file>
+
+<file path=".sqlfluff">
+[sqlfluff]
+dialect = postgres
+templater = raw
+max_line_length = 120
+exclude_rules = LT05, ST06
+
+[sqlfluff:indentation]
+tab_space_size = 4
+</file>
+
+<file path="docker-compose.yml">
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: olist_postgres
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-changeme}
+      POSTGRES_DB: ${DB_NAME:-olist_db}
+    ports:
+      - "${DB_PORT:-5432}:5432"
+    volumes:
+      - olist_pgdata:/var/lib/postgresql/data
+      - ./sql/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres} -d ${DB_NAME:-olist_db}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  olist_pgdata:
+</file>
+
+<file path="render.yaml">
+services:
+  - type: web
+    name: olist-commerce-analytics-api
+    runtime: python
+    plan: free
+    buildCommand: pip install uv && uv sync --frozen
+    startCommand: uv run uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: "3.11.11"
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "5432"
+      - key: DB_NAME
+        sync: false
+      - key: APP_DB_USER
+        value: "olist_reader"
+      - key: APP_DB_PASSWORD
+        sync: false
+      - key: DB_SSLMODE
+        value: "require"
+</file>
+
+<file path="run1_evidence.json">
+{
+  "row_counts": {
+    "locations": 6178,
+    "customer_accounts": 9782,
+    "customers": 10000,
+    "sellers": 890,
+    "products": 5253,
+    "orders": 10000,
+    "order_items": 11192
+  },
+  "duplicate_violations": {
+    "orders": 0,
+    "order_items": 0
+  },
+  "orphan_violations": {
+    "orders_to_customers": 0,
+    "items_to_orders": 0,
+    "items_to_products": 0,
+    "items_to_sellers": 0
+  },
+  "measure_fingerprint": {
+    "item_rows": 11192,
+    "sum_price": "1420857.13",
+    "sum_freight": "216858.65",
+    "negative_amounts": 0
+  },
+  "temporal_anomalies": 0
+}
+</file>
+
+<file path="run2_evidence.json">
+{
+  "row_counts": {
+    "locations": 6178,
+    "customer_accounts": 9782,
+    "customers": 10000,
+    "sellers": 890,
+    "products": 5253,
+    "orders": 10000,
+    "order_items": 11192
+  },
+  "duplicate_violations": {
+    "orders": 0,
+    "order_items": 0
+  },
+  "orphan_violations": {
+    "orders_to_customers": 0,
+    "items_to_orders": 0,
+    "items_to_products": 0,
+    "items_to_sellers": 0
+  },
+  "measure_fingerprint": {
+    "item_rows": 11192,
+    "sum_price": "1420857.13",
+    "sum_freight": "216858.65",
+    "negative_amounts": 0
+  },
+  "temporal_anomalies": 0
+}
+</file>
+
+<file path=".github/workflows/ci.yml">
+name: Phase 3 CI (SQLFluff + Isolated Postgres + dbt Build + API Tests)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  lint-dbt-and-api-tests:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_password
+          POSTGRES_DB: olist_ci_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U ci_user -d olist_ci_db"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=5
+
+    env:
+      DB_HOST: localhost
+      DB_PORT: 5432
+      DB_USER: ci_user
+      DB_PASSWORD: ci_password
+      DB_NAME: olist_ci_db
+      APP_DB_USER: olist_reader
+      APP_DB_PASSWORD: changeme_readonly
+      DB_SSLMODE: disable
+      DATA_DIR: ./ci_fixture
+      SUBSET_ORDER_LIMIT: 50
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: uv sync
+
+      - name: Lint plain SQL files in sql/ with SQLFluff
+        run: uv run sqlfluff lint sql/
+
+      - name: Initialize isolated PostgreSQL schema
+        env:
+          PGPASSWORD: ci_password
+        run: psql -h localhost -U ci_user -d olist_ci_db -f sql/schema.sql
+
+      - name: Generate nonempty CI fixture and load via ingest.py
+        run: |
+          uv run python scripts/generate_ci_fixture.py
+          uv run python src/ingest.py
+          uv run python src/verify.py
+
+      - name: Validate dbt connection and run dbt build (models + tests)
+        run: |
+          uv run dbt debug --project-dir dbt --profiles-dir dbt
+          uv run dbt build --project-dir dbt --profiles-dir dbt
+
+      - name: Apply least-privilege read-only role
+        env:
+          PGPASSWORD: ci_password
+        run: psql -h localhost -U ci_user -d olist_ci_db -f sql/readonly_role.sql
+
+      - name: Run FastAPI automated test suite (if present)
+        run: |
+          if [ -d "tests" ] && [ -n "$(ls -A tests/*.py 2>/dev/null)" ]; then
+            uv run pytest -v
+          else
+            echo "No API tests found yet; skipping pytest."
+          fi
+</file>
+
+<file path="scripts/generate_ci_fixture.py">
+import csv
+from datetime import datetime, timedelta
+from pathlib import Path
+
+OUT = Path("ci_fixture")
+OUT.mkdir(parents=True, exist_ok=True)
+
+base_ts = datetime(2017, 1, 10, 10, 0, 0)
+
+with open(OUT / "olist_customers_dataset.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["customer_id", "customer_unique_id", "customer_zip_code_prefix", "customer_city", "customer_state"])
+    for i in range(1, 51):
+        w.writerow([f"cust_{i:027d}", f"uniq_{i%40:027d}", f"{1000 + (i % 10):05d}", "sao paulo", "SP"])
+
+with open(OUT / "olist_sellers_dataset.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["seller_id", "seller_zip_code_prefix", "seller_city", "seller_state"])
+    for i in range(1, 11):
+        w.writerow([f"sell_{i:027d}", f"{2000 + i:05d}", "curitiba", "PR"])
+
+with open(OUT / "olist_products_dataset.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow([
+        "product_id", "product_category_name", "product_name_lenght", "product_description_lenght",
+        "product_photos_qty", "product_weight_g", "product_length_cm", "product_height_cm", "product_width_cm"
+    ])
+    cats = ["bed_bath_table", "health_beauty", "sports_leisure", "computers_accessories", "watches_gifts"]
+    for i in range(1, 21):
+        w.writerow([f"prod_{i:027d}", cats[i % len(cats)], 40, 250, 2, 500, 20, 10, 15])
+
+with open(OUT / "olist_orders_dataset.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow([
+        "order_id", "customer_id", "order_status", "order_purchase_timestamp",
+        "order_approved_at", "order_delivered_carrier_date", "order_delivered_customer_date",
+        "order_estimated_delivery_date"
+    ])
+    for i in range(1, 51):
+        t0 = base_ts + timedelta(hours=i * 6)
+        w.writerow([
+            f"ordr_{i:027d}", f"cust_{i:027d}", "delivered",
+            t0.strftime("%Y-%m-%d %H:%M:%S"),
+            (t0 + timedelta(hours=1)).strftime("%Y-%m-%d %H:%M:%S"),
+            (t0 + timedelta(days=2)).strftime("%Y-%m-%d %H:%M:%S"),
+            (t0 + timedelta(days=6)).strftime("%Y-%m-%d %H:%M:%S"),
+            (t0 + timedelta(days=12)).strftime("%Y-%m-%d %H:%M:%S"),
+        ])
+
+with open(OUT / "olist_order_items_dataset.csv", "w", newline="") as f:
+    w = csv.writer(f)
+    w.writerow(["order_id", "order_item_id", "product_id", "seller_id", "shipping_limit_date", "price", "freight_value"])
+    for i in range(1, 51):
+        t_ship = base_ts + timedelta(hours=i * 6, days=4)
+        w.writerow([
+            f"ordr_{i:027d}", 1, f"prod_{(i % 20) + 1:027d}", f"sell_{(i % 10) + 1:027d}",
+            t_ship.strftime("%Y-%m-%d %H:%M:%S"), f"{49.90 + i:.2f}", "14.50"
+        ])
+        if i % 5 == 0:
+            w.writerow([
+                f"ordr_{i:027d}", 2, f"prod_{((i + 3) % 20) + 1:027d}", f"sell_{(i % 10) + 1:027d}",
+                t_ship.strftime("%Y-%m-%d %H:%M:%S"), "25.00", "9.00"
+            ])
+</file>
+
+<file path="sql/schema.sql">
+-- ============================================================================
+-- EAS 550 Phase 1: Olist Brazilian E-Commerce Normalized Schema (3NF)
+-- ============================================================================
+
+BEGIN;
+
+-- Drop tables in reverse dependency order for clean initialization
+DROP TABLE IF EXISTS order_items CASCADE;
+DROP TABLE IF EXISTS orders CASCADE;
+DROP TABLE IF EXISTS products CASCADE;
+DROP TABLE IF EXISTS sellers CASCADE;
+DROP TABLE IF EXISTS customers CASCADE;
+DROP TABLE IF EXISTS customer_accounts CASCADE;
+DROP TABLE IF EXISTS locations CASCADE;
+
+-- 1. Locations (Resolves transitive FD: zip_code_prefix -> city, state)
+CREATE TABLE locations (
+    zip_code_prefix CHAR(5) PRIMARY KEY,
+    city VARCHAR(100) NOT NULL,
+    state CHAR(2) NOT NULL,
+    CONSTRAINT chk_zip_digits CHECK (zip_code_prefix ~ '^[0-9]{5}$'),
+    CONSTRAINT chk_state_upper CHECK (state ~ '^[A-Z]{2}$')
+);
+
+-- 2. Customer Accounts (Distinct human buyers across repeat orders)
+CREATE TABLE customer_accounts (
+    customer_unique_id VARCHAR(32) PRIMARY KEY
+);
+
+-- 3. Customers (Order-level customer tokens mapped to account & location)
+CREATE TABLE customers (
+    customer_id VARCHAR(32) PRIMARY KEY,
+    customer_unique_id VARCHAR(32) NOT NULL REFERENCES customer_accounts (customer_unique_id),
+    zip_code_prefix CHAR(5) NOT NULL REFERENCES locations (zip_code_prefix)
+);
+
+-- 4. Sellers (Merchants fulfilling order items)
+CREATE TABLE sellers (
+    seller_id VARCHAR(32) PRIMARY KEY,
+    zip_code_prefix CHAR(5) NOT NULL REFERENCES locations (zip_code_prefix)
+);
+
+-- 5. Products (Catalog items; nullable dimensions reflect valid Olist gaps)
+CREATE TABLE products (
+    product_id VARCHAR(32) PRIMARY KEY,
+    product_category_name VARCHAR(100) NOT NULL DEFAULT 'uncategorized',
+    product_name_length INTEGER CHECK (product_name_length >= 0),
+    product_description_length INTEGER CHECK (product_description_length >= 0),
+    product_photos_qty INTEGER CHECK (product_photos_qty >= 0),
+    product_weight_g INTEGER CHECK (product_weight_g >= 0),
+    product_length_cm INTEGER CHECK (product_length_cm >= 0),
+    product_height_cm INTEGER CHECK (product_height_cm >= 0),
+    product_width_cm INTEGER CHECK (product_width_cm >= 0)
+);
+
+-- 6. Orders (Header table; timestamps after purchase are NULL for unshipped/canceled orders)
+CREATE TABLE orders (
+    order_id VARCHAR(32) PRIMARY KEY,
+    customer_id VARCHAR(32) NOT NULL UNIQUE REFERENCES customers (customer_id),
+    order_status VARCHAR(20) NOT NULL,
+    order_purchase_timestamp TIMESTAMP NOT NULL,
+    order_approved_at TIMESTAMP NULL,
+    order_delivered_carrier_date TIMESTAMP NULL,
+    order_delivered_customer_date TIMESTAMP NULL,
+    order_estimated_delivery_date TIMESTAMP NOT NULL,
+    CONSTRAINT chk_order_status CHECK (
+        order_status IN (
+            'created', 'approved', 'invoiced', 'processing',
+            'shipped', 'delivered', 'unavailable', 'canceled'
+        )
+    )
+);
+
+-- 7. Order Items (Composite PK: order_id + order_item_id; resolves M:N between Orders, Products, Sellers)
+CREATE TABLE order_items (
+    order_id VARCHAR(32) NOT NULL REFERENCES orders (order_id) ON DELETE CASCADE,
+    order_item_id INTEGER NOT NULL CHECK (order_item_id >= 1),
+    product_id VARCHAR(32) NOT NULL REFERENCES products (product_id),
+    seller_id VARCHAR(32) NOT NULL REFERENCES sellers (seller_id),
+    shipping_limit_date TIMESTAMP NOT NULL,
+    price NUMERIC(10, 2) NOT NULL CHECK (price >= 0),
+    freight_value NUMERIC(10, 2) NOT NULL CHECK (freight_value >= 0),
+    PRIMARY KEY (order_id, order_item_id)
+);
+
+-- Indexes on foreign keys and common analytical filter columns
+CREATE INDEX idx_customers_unique_id ON customers (customer_unique_id);
+CREATE INDEX idx_customers_zip ON customers (zip_code_prefix);
+CREATE INDEX idx_sellers_zip ON sellers (zip_code_prefix);
+CREATE INDEX idx_orders_purchase_ts ON orders (order_purchase_timestamp);
+CREATE INDEX idx_order_items_product_id ON order_items (product_id);
+CREATE INDEX idx_order_items_seller_id ON order_items (seller_id);
+
+COMMIT;
+</file>
+
+<file path="sql/verify.sql">
+-- 1. Table Row Counts
+SELECT
+    'locations' AS table_name,
+    COUNT(*) AS row_count
+FROM locations
+UNION ALL
+SELECT
+    'customer_accounts' AS table_name,
+    COUNT(*) AS row_count
+FROM customer_accounts
+UNION ALL
+SELECT
+    'customers' AS table_name,
+    COUNT(*) AS row_count
+FROM customers
+UNION ALL
+SELECT
+    'sellers' AS table_name,
+    COUNT(*) AS row_count
+FROM sellers
+UNION ALL
+SELECT
+    'products' AS table_name,
+    COUNT(*) AS row_count
+FROM products
+UNION ALL
+SELECT
+    'orders' AS table_name,
+    COUNT(*) AS row_count
+FROM orders
+UNION ALL
+SELECT
+    'order_items' AS table_name,
+    COUNT(*) AS row_count
+FROM order_items
+ORDER BY table_name;
+
+-- 2. Duplicate Key Checks (Must all return 0)
+SELECT
+    'dup_orders' AS check_name,
+    COUNT(*) AS violations
+FROM (
+    SELECT order_id FROM orders
+    GROUP BY order_id
+    HAVING COUNT(*) > 1
+) AS t
+UNION ALL
+SELECT
+    'dup_order_items' AS check_name,
+    COUNT(*) AS violations
+FROM (
+    SELECT
+        order_id,
+        order_item_id
+    FROM order_items
+    GROUP BY order_id, order_item_id
+    HAVING COUNT(*) > 1
+) AS t
+UNION ALL
+SELECT
+    'dup_customers' AS check_name,
+    COUNT(*) AS violations
+FROM (
+    SELECT customer_id FROM customers
+    GROUP BY customer_id
+    HAVING COUNT(*) > 1
+) AS t;
+
+-- 3. Referential Integrity Checks (Orphan checks; must all return 0)
+SELECT
+    'orphan_order_customers' AS check_name,
+    COUNT(*) AS violations
+FROM orders AS o LEFT JOIN customers AS c ON o.customer_id = c.customer_id
+WHERE c.customer_id IS NULL
+UNION ALL
+SELECT
+    'orphan_item_orders' AS check_name,
+    COUNT(*) AS violations
+FROM order_items AS oi LEFT JOIN orders AS o ON oi.order_id = o.order_id
+WHERE o.order_id IS NULL
+UNION ALL
+SELECT
+    'orphan_item_products' AS check_name,
+    COUNT(*) AS violations
+FROM order_items AS oi LEFT JOIN products AS p ON oi.product_id = p.product_id
+WHERE p.product_id IS NULL
+UNION ALL
+SELECT
+    'orphan_item_sellers' AS check_name,
+    COUNT(*) AS violations
+FROM order_items AS oi LEFT JOIN sellers AS s ON oi.seller_id = s.seller_id
+WHERE s.seller_id IS NULL;
+
+-- 4. Domain-Quality & Measure Checksums (Detects silent data drift across reruns)
+SELECT
+    COUNT(*) AS total_line_items,
+    COUNT(DISTINCT order_id) AS distinct_orders_with_items,
+    ROUND(SUM(price), 2) AS total_gmv_price,
+    ROUND(SUM(freight_value), 2) AS total_freight,
+    MIN(price) AS min_price,
+    MAX(price) AS max_price,
+    COUNT(*) FILTER (WHERE price < 0 OR freight_value < 0) AS negative_value_violations
+FROM order_items;
+
+-- 5. Domain-Quality Check: Sequential Item Numbering (1..N per order without gaps)
+SELECT COUNT(*) AS orders_with_item_sequence_gaps
+FROM (
+    SELECT
+        order_id,
+        COUNT(*) AS item_cnt,
+        MAX(order_item_id) AS max_seq
+    FROM order_items
+    GROUP BY order_id
+    HAVING COUNT(*) <> MAX(order_item_id)
+) AS g;
+</file>
+
+<file path=".env.example">
+# Admin / Writer credentials (used ONLY by src/ingest.py and dbt)
+DB_HOST=localhost
+DB_PORT=5432
+DB_NAME=olist_db
+DB_USER=postgres
+DB_PASSWORD=changeme
+
+# Application Read-Only credentials (used ONLY by FastAPI app)
+APP_DB_USER=olist_reader
+APP_DB_PASSWORD=changeme_readonly
+DB_SSLMODE=prefer
+
+DATA_DIR=./data/raw
+SUBSET_ORDER_LIMIT=10000
+</file>
+
+<file path="README.md">
+# Olist Retail Data Platform & Analytical Service (EAS 550)
+
+An end-to-end, reproducible relational data warehouse, dimensional transformation pipeline, and read-only FastAPI analytical service built on the **Olist Brazilian E-Commerce Public Dataset** (CC BY-NC-SA 4.0).
+
+* **Live Production API & Interactive Swagger UI:** <https://olist-retail-data-platform.onrender.com/docs>
+* **Live Health Endpoint:** <https://olist-retail-data-platform.onrender.com/health>
+* **Team Walkthrough Video (6–8 Minutes):** <https://drive.google.com/file/d/10UUTyVc1DZtd_W6pDEyk6-kruhrT9znP/view?usp=drive_link>
+
+## 1. Project Goal, Data Sources & Terms
+
+### 1.1 Project Goal
+
+The goal of this project is to design, validate, and deploy a production-grade retail analytics platform that transforms raw e-commerce CSV exports into a normalized PostgreSQL operational store (Phase 1), models an audited dimensional star schema in `dbt` (Phase 2), and exposes parameterized, read-only analytical insights over TLS via a hosted FastAPI REST service (Phase 3).
+
+### 1.2 Data Sources & License Terms
+
+* **Dataset:** [Brazilian E-Commerce Public Dataset by Olist](https://www.kaggle.com/datasets/olistbr/brazilian-ecommerce) (100k orders placed between 2016 and 2018 across multiple marketplaces in Brazil).
+* **License / Terms:** Distributed under the **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** license. All customer and seller identifiers are anonymized cryptographic hashes provided by Olist.
+* **Deterministic Subset Policy:** To ensure fast, deterministic local and cloud reproducibility, `src/ingest.py` selects the earliest **10,000** valid orders sorted by `(order_purchase_timestamp ASC, order_id ASC)` along with their **11,192** matching line items, **5,253** products, **890** sellers, **10,000** customer tokens (**9,782** unique buyer accounts), and **6,178** canonical postal prefixes.
+
+## 2. End-to-End System Architecture
+
+```mermaid
+flowchart LR
+    subgraph Source["Phase 1: Ingestion & 3NF Store"]
+        CSV["Raw Olist CSVs<br/>(data/raw/*.csv)"] --> ING["src/ingest.py<br/>(Validation & Upsert)"]
+        ING --> PG3NF[("PostgreSQL 3NF<br/>Schema: public<br/>(7 Normalized Tables)")]
+    end
+
+    subgraph Transform["Phase 2: dbt Star Schema & Quality"]
+        PG3NF --> STG["dbt Staging Views<br/>Schema: analytics_staging<br/>(5 Views)"]
+        STG --> MART[("dbt Mart Tables<br/>Schema: analytics_marts<br/>(fct_order_items + 4 Dims)")]
+        MART -.-> TESTS["24 Automated dbt Tests<br/>& SQLFluff CI"]
+    end
+
+    subgraph Serve["Phase 3: Secure Analytical API"]
+        MART --> ROLE["Least-Privilege Role<br/>(olist_reader: SELECT only)"]
+        ROLE -->|"TLS (sslmode=require)<br/>Bound SQL Params"| API["FastAPI Service<br/>(Render Free / Uvicorn)"]
+        API --> DOCS["Interactive OpenAPI /docs<br/>& JSON REST Endpoints"]
+    end
+```
+
+### Security & Database Engineering Controls
+
+1. **Least-Privilege Read-Only Role (`sql/readonly_role.sql`):** The FastAPI service connects exclusively as `olist_reader`, which has `USAGE` on `analytics_marts` and `SELECT` privileges strictly on the five star-schema tables (`fct_order_items`, `dim_products`, `dim_sellers`, `dim_customers`, `dim_date`). All access to raw `public.*` and `analytics_staging.*` objects is revoked, and session-level transactions are enforced as `READ ONLY` with a `10s` statement timeout (`app/db.py`).
+2. **Credential Separation:** Ingestion (`src/ingest.py`) and `dbt` transformations require administrative/writer credentials (`DB_USER`, `DB_PASSWORD`), whereas the web application uses separate read-only environment variables (`APP_DB_USER`, `APP_DB_PASSWORD`).
+3. **Bound Parameters, TLS & Safe Error Handling:** All analytical queries execute via SQLAlchemy `text(...)` with bound `:param` placeholders (preventing SQL injection), connection pooling (`pool_pre_ping=True`), and TLS encryption (`DB_SSLMODE=require` in production). Global exception handlers mask `SQLAlchemyError` (`503`) and unexpected errors (`500`) without exposing credentials, SQL text, or stack traces.
+
+## 3. Repository Structure
+
+```text
+olist-retail-data-platform/
+├── .github/
+│   └── workflows/
+│       └── ci.yml                       # GitHub Actions CI: SQLFluff + isolated Postgres + dbt build + pytest
+├── .env.example                         # Environment variable template (writer vs. read-only credentials)
+├── .gitignore                           # Excludes .env, .venv, dbt target artifacts, and raw CSV files
+├── .python-version                      # Pinned Python 3.11 runtime
+├── .sqlfluff                            # SQLFluff Postgres dialect configuration
+├── docker-compose.yml                   # Local PostgreSQL 16 service with automatic DDL initialization
+├── pyproject.toml                       # Project metadata and dependencies managed by uv
+├── uv.lock                              # Locked dependency graph for reproducible builds
+├── render.yaml                          # Render Free web service blueprint (binds 0.0.0.0:$PORT)
+├── README.md                            # Complete project documentation, schemas, findings & runbooks
+├── run1_evidence.json                   # Phase 1 verification fingerprint after initial load (Run #1)
+├── run2_evidence.json                   # Phase 1 verification fingerprint after idempotent rerun (Run #2)
+├── app/
+│   ├── __init__.py
+│   ├── config.py                        # Pydantic BaseSettings for DB & TLS configuration
+│   ├── db.py                            # Pooled SQLAlchemy engine with READ ONLY session enforcement
+│   ├── schemas.py                       # Pydantic response models & OpenAPI schema examples
+│   └── main.py                          # FastAPI application, 4 GET endpoints, validation & error handlers
+├── dbt/
+│   ├── dbt_project.yml                  # dbt project configuration (staging=view, marts=table)
+│   ├── profiles.yml                     # Environment-driven Postgres profile
+│   ├── models/
+│   │   ├── staging/                     # _sources.yml + 5 standardized staging views
+│   │   └── marts/                       # _marts.yml + fct_order_items + 4 dimension tables
+│   └── tests/                           # Singular dbt business-rule & row-count tests
+├── docs/
+│   ├── contributions.md                 # Team roles, branches/PRs, peer reviews & weekly integration notes
+│   ├── phase2_report.md                 # Detailed Phase 2 test logs, query analysis & EXPLAIN note
+│   └── screenshots/
+│       ├── swagger_overview.png         # Live Render Swagger UI endpoint index & OpenAPI schemas
+│       ├── swagger_categories.png       # Live 200 response for monthly category performance
+│       ├── swagger_sellers.png          # Live 200 response for top sellers by state
+│       └── swagger_pareto.png           # Live 200 response for customer state Pareto spend
+├── scripts/
+│   ├── generate_ci_fixture.py           # Generates deterministic 50-order CSV fixture for CI
+│   ├── test_dbt_failure_demo.sh         # Deliberate invalid fixture test & restoration script
+│   └── run_explain_benchmark.py         # 3-run EXPLAIN (ANALYZE, BUFFERS) benchmark script
+├── sql/
+│   ├── schema.sql                       # Phase 1 PostgreSQL 3NF DDL
+│   ├── verify.sql                       # Phase 1 standalone SQL verification suite
+│   ├── analytics.sql                    # Phase 2 analytical SQL queries (CTEs + window functions)
+│   ├── explain_benchmark.sql            # Phase 2 target query for EXPLAIN plan comparison
+│   └── readonly_role.sql                # Phase 3 least-privilege read-only role DDL
+├── src/
+│   ├── ingest.py                        # Deterministic subsetting, validation, & idempotent upsert
+│   └── verify.py                        # Automated verification & rerun fingerprint reporter
+└── tests/
+    └── test_api.py                      # Automated pytest suite (endpoints, 422 validation, 503 masking, RBAC)
+```
+
+## 4. Database Schemas
+
+### 4.1 Phase 1 Source Schema (Normalized 3NF — `public`)
+
+The operational schema resolves the ternary many-to-many relationship among orders, products, and sellers via `order_items(order_id, order_item_id)` and eliminates transitive postal dependencies via `locations(zip_code_prefix)`:
+
+```mermaid
+erDiagram
+    LOCATIONS ||--o{ CUSTOMERS : "locates (1:N)"
+    LOCATIONS ||--o{ SELLERS : "locates (1:N)"
+    CUSTOMER_ACCOUNTS ||--|{ CUSTOMERS : "generates per-order token (1:N)"
+    CUSTOMERS ||--|| ORDERS : "places (1:1)"
+    ORDERS ||--|{ ORDER_ITEMS : "contains (1:N)"
+    PRODUCTS ||--o{ ORDER_ITEMS : "sold in (1:N)"
+    SELLERS ||--o{ ORDER_ITEMS : "fulfills (1:N)"
+
+    LOCATIONS {
+        char(5) zip_code_prefix PK
+        varchar(100) city
+        char(2) state
+    }
+
+    CUSTOMER_ACCOUNTS {
+        varchar(32) customer_unique_id PK
+    }
+
+    CUSTOMERS {
+        varchar(32) customer_id PK
+        varchar(32) customer_unique_id FK
+        char(5) zip_code_prefix FK
+    }
+
+    SELLERS {
+        varchar(32) seller_id PK
+        char(5) zip_code_prefix FK
+    }
+
+    PRODUCTS {
+        varchar(32) product_id PK
+        varchar(100) product_category_name
+        int product_name_length
+        int product_description_length
+        int product_photos_qty
+        int product_weight_g
+        int product_length_cm
+        int product_height_cm
+        int product_width_cm
+    }
+
+    ORDERS {
+        varchar(32) order_id PK
+        varchar(32) customer_id FK "UNIQUE"
+        varchar(20) order_status
+        timestamp order_purchase_timestamp
+        timestamp order_approved_at "NULLABLE"
+        timestamp order_delivered_carrier_date "NULLABLE"
+        timestamp order_delivered_customer_date "NULLABLE"
+        timestamp order_estimated_delivery_date
+    }
+
+    ORDER_ITEMS {
+        varchar(32) order_id PK, FK
+        int order_item_id PK
+        varchar(32) product_id FK
+        varchar(32) seller_id FK
+        timestamp shipping_limit_date
+        numeric(10_2) price
+        numeric(10_2) freight_value
+    }
+```
+
+### 4.2 Phase 2 Analytical Star Schema (`analytics_marts`)
+
+The analytical warehouse models line-item facts (`fct_order_items`, 11,192 rows) joined `N:1` to four single-key dimensions (`dim_products`, `dim_sellers`, `dim_customers`, `dim_date`) to prevent fan-out and double-counting:
+
+```mermaid
+erDiagram
+    DIM_PRODUCTS ||--o{ FCT_ORDER_ITEMS : "categorizes (1:N)"
+    DIM_SELLERS ||--o{ FCT_ORDER_ITEMS : "fulfills (1:N)"
+    DIM_CUSTOMERS ||--o{ FCT_ORDER_ITEMS : "purchases (1:N)"
+    DIM_DATE ||--o{ FCT_ORDER_ITEMS : "dates purchase (1:N)"
+
+    FCT_ORDER_ITEMS {
+        varchar(32) order_id PK, FK
+        int order_item_id PK
+        varchar(32) customer_id FK
+        varchar(32) product_id FK
+        varchar(32) seller_id FK
+        date order_purchase_date FK
+        date order_purchase_month
+        timestamp order_purchase_timestamp
+        varchar(20) order_status
+        timestamp shipping_limit_date
+        numeric(10_2) item_price
+        numeric(10_2) freight_value
+        numeric(10_2) total_item_amount
+        numeric actual_delivery_days
+        boolean is_delivered_on_time
+    }
+
+    DIM_PRODUCTS {
+        varchar(32) product_id PK
+        varchar(100) product_category_name
+        int product_name_length
+        int product_description_length
+        int product_photos_qty
+        int product_weight_g
+        int product_length_cm
+        int product_height_cm
+        int product_width_cm
+        int product_volume_cm3
+    }
+
+    DIM_SELLERS {
+        varchar(32) seller_id PK
+        char(5) seller_zip_code_prefix
+        varchar(100) seller_city
+        char(2) seller_state
+    }
+
+    DIM_CUSTOMERS {
+        varchar(32) customer_id PK
+        varchar(32) customer_unique_id
+        char(5) customer_zip_code_prefix
+        varchar(100) customer_city
+        char(2) customer_state
+        boolean is_repeat_buyer
+    }
+
+    DIM_DATE {
+        date date_day PK
+        int year_num
+        int quarter_num
+        int month_num
+        varchar(7) year_month
+        varchar(15) month_name
+        int day_of_week
+        boolean is_weekend
+    }
+```
+
+## 5. Dependencies, Setup, Run & Test Commands
+
+### 5.1 Dependencies (`pyproject.toml` / `uv.lock`)
+
+* **Runtime:** Python `3.11+`, PostgreSQL `16+` (local Docker or hosted Neon PostgreSQL), `uv` package manager
+* **Core Libraries:** `fastapi`, `uvicorn[standard]`, `pydantic-settings`, `sqlalchemy`, `psycopg2-binary`, `pandas`, `python-dotenv`, `dbt-postgres`, `sqlfluff`, `pytest`, `httpx`
+
+### 5.2 Complete End-to-End Local Reproduction Runbook
+
+```bash
+# 1. Install locked Python environment via uv
+uv sync
+
+# 2. Configure local environment variables
+cp .env.example .env
+
+# 3. Start local PostgreSQL 16 container (automatically initializes sql/schema.sql)
+docker compose up -d
+
+# 4. Phase 1: Ingest 10,000-order deterministic subset & verify idempotency
+uv run python src/ingest.py
+uv run python src/verify.py > run1_evidence.json
+uv run python src/ingest.py
+uv run python src/verify.py > run2_evidence.json
+diff -u run1_evidence.json run2_evidence.json
+
+# 5. Phase 2: Build dbt staging views, mart tables, and run 24 automated tests
+uv run dbt debug --project-dir dbt --profiles-dir dbt
+uv run dbt build --project-dir dbt --profiles-dir dbt
+uv run sqlfluff lint sql/
+
+# 6. Phase 3: Provision least-privilege read-only role (olist_reader)
+docker compose exec -T postgres psql -U postgres -d olist_db < sql/readonly_role.sql
+
+# 7. Run the automated FastAPI & security test suite (6 tests)
+uv run pytest -v
+
+# 8. Start the FastAPI analytical service locally (binds 0.0.0.0:8000)
+uv run uvicorn app.main:app --host 0.0.0.0 --port 8000
+```
+
+Once running locally, open **`http://localhost:8000/docs`** to interact with the OpenAPI/Swagger documentation.
+
+## 6. Hosted Deployment, Cold Starts & Contingency Plan
+
+* **Production Web Service:** Deployed on **Render Free** at [**https://olist-retail-data-platform.onrender.com**](https://olist-retail-data-platform.onrender.com) (Swagger UI at **`/docs`**), backed by a managed **Neon PostgreSQL** instance over TLS (`DB_SSLMODE=require`).
+* **Cold-Start Behavior:** Render's free tier automatically spins down inactive web services after **15 minutes** without inbound traffic. When waking from an idle state, the first HTTP request experiences a **30–50 second cold start** while the container initializes; subsequent requests execute in **< 200 ms**.
+* **Local Reproduction Contingency:** If the hosted free service experiences temporary platform throttling or cold-start delays during evaluation, follow **Section 5.2** above (`docker compose up -d` $\rightarrow$ `ingest.py` $\rightarrow$ `dbt build` $\rightarrow$ `readonly_role.sql` $\rightarrow$ `uv run uvicorn app.main:app --host 0.0.0.0 --port 8000`) to reproduce the exact database state and Swagger UI locally on `http://localhost:8000/docs`.
+
+## 7. Live API Examples & Swagger UI Screenshots
+
+### 7.1 `curl` Request Examples
+
+1. **Health Check (`GET /health`):**
+
+   ```bash
+   curl -s "https://olist-retail-data-platform.onrender.com/health"
+   ```
+
+   ```json
+   {
+     "status": "ok",
+     "database": "connected"
+   }
+   ```
+
+2. **Monthly Category Revenue & MoM Growth (`GET /api/v1/categories/monthly-performance`):**
+
+   ```bash
+   curl -s "https://olist-retail-data-platform.onrender.com/api/v1/categories/monthly-performance?year_month=2017-05&category=beleza_saude&limit=25"
+   ```
+
+   ```json
+   {
+     "count": 1,
+     "message": null,
+     "data": [
+       {
+         "year_month": "2017-05",
+         "product_category_name": "beleza_saude",
+         "order_count": 149,
+         "units_sold": 164,
+         "product_revenue_brl": 23418.46,
+         "freight_share_pct": 12.55,
+         "prev_month_revenue_brl": 22780.85,
+         "mom_revenue_growth_pct": 2.8
+       }
+     ]
+   }
+   ```
+
+3. **Top Sellers per State by GMV & Delivery SLA (`GET /api/v1/sellers/top-by-state`):**
+
+   ```bash
+   curl -s "https://olist-retail-data-platform.onrender.com/api/v1/sellers/top-by-state?state=RJ&min_orders=20&top_n=3"
+   ```
+
+   ```json
+   {
+     "count": 2,
+     "message": null,
+     "data": [
+       {
+         "seller_state": "RJ",
+         "state_gmv_rank": 1,
+         "seller_city": "petropolis",
+         "seller_id": "620c87c171fb2a6dd6e8bb4dec959fc6",
+         "delivered_orders": 180,
+         "total_gmv_brl": 38034.2,
+         "avg_delivery_days": 12.5,
+         "on_time_delivery_pct": 95.85
+       },
+       {
+         "seller_state": "RJ",
+         "state_gmv_rank": 2,
+         "seller_city": "rio de janeiro",
+         "seller_id": "46dc3b2cc0980fb8ec44634e21d2718e",
+         "delivered_orders": 57,
+         "total_gmv_brl": 15754.25,
+         "avg_delivery_days": 10.76,
+         "on_time_delivery_pct": 100.0
+       }
+     ]
+   }
+   ```
+
+4. **Customer State Pareto Spend Concentration (`GET /api/v1/customers/state-pareto`):**
+
+   ```bash
+   curl -s "https://olist-retail-data-platform.onrender.com/api/v1/customers/state-pareto?min_spend_brl=5000"
+   ```
+
+### 7.2 Live Production Swagger UI Screenshots
+
+#### Interactive OpenAPI Documentation (`/docs`)
+![Swagger UI Overview](docs/screenshots/swagger_overview.png)
+
+#### Endpoint 1: Monthly Category Revenue & MoM Growth (`200 OK`)
+![Swagger Monthly Category Performance](docs/screenshots/swagger_categories.png)
+
+#### Endpoint 2: Top Sellers by State & On-Time Delivery SLA (`200 OK`)
+![Swagger Top Sellers by State](docs/screenshots/swagger_sellers.png)
+
+#### Endpoint 3: Customer State Pareto Spend Analysis (`200 OK`)
+![Swagger Customer State Pareto](docs/screenshots/swagger_pareto.png)
+
+## 8. Key Analytical Findings & Limitations
+
+### 8.1 Domain Findings
+
+1. **Category Momentum & Shipping Overhead (`/api/v1/categories/monthly-performance`):**
+   * In May 2017 (`2017-05`), **`informatica_acessorios`** led all categories in product revenue at **R\$ 27,719.55** across **145 orders** (174 units), surging **+41.79% MoM** over April 2017 (`R$ 19,550.16`), while **`beleza_saude`** ranked second at **R\$ 23,418.46** (**+2.80% MoM**, **12.55%** freight share).
+   * High-value compact goods such as `instrumentos_musicais` (**4.20%**) and `relogios_presentes` (**5.95%**) incur far lower shipping-to-price ratios than lower-priced bulky items such as `telefonia` (**28.48%**).
+
+2. **Merchant Concentration & Delivery SLAs (`/api/v1/sellers/top-by-state`):**
+   * Top-performing Southeast merchants consistently achieve **95%+ on-time delivery**: in **São Paulo (`SP`)**, the `#1` merchant in Barueri generated **R\$ 49,464.65** GMV across 77 orders (**96.10%** on-time), while in **Rio de Janeiro (`RJ`)**, `#1` in Petrópolis achieved **R\$ 38,034.20** across 180 orders (**95.85%** on-time) and `#2` in Rio de Janeiro city reached **100.00%** on-time delivery across 57 orders.
+
+3. **Regional Pareto Spend Concentration (`/api/v1/customers/state-pareto`):**
+   * Across all 27 Brazilian states, **São Paulo (`SP`)** alone accounts for **33.86%** of gross spend (**R\$ 546,773.05** across 3,660 orders). Combined with **Rio de Janeiro (`RJ`, 14.35%)** and **Minas Gerais (`MG`, 11.27%)**, the top three states generate **59.48%** of total revenue, and the top seven states (`SP`, `RJ`, `MG`, `RS`, `PR`, `SC`, `BA`) capture **79.65%** of cumulative spend.
+
+### 8.2 Dataset & Architectural Limitations
+
+* **Temporal Window of the 10,000-Order Subset:** Selecting the earliest 10,000 orders captures Olist's late-2016 through May 2017 ramp-up period rather than full multi-year seasonality (such as November Black Friday spikes).
+* **Sparse Sample Sizes in Remote States:** Northern states such as Roraima (`RR`, 0.07% spend share) and Amapá (`AP`, 0.15%) have very small order counts, making state-level averages sensitive to individual orders.
+* **Single-Currency & Anonymized Identifiers:** All monetary measures are reported in Brazilian Reais (`BRL`) without inflation adjustment, and Olist's anonymized customer/seller hashes prevent external demographic or merchant-brand enrichment.
+
+## 9. Team Contributions Record
+
+Full branch/PR traceability, peer-review logs, and weekly integration notes are recorded in **[`docs/contributions.md`](docs/contributions.md)**:
+
+| Team Member | GitHub Handle | Primary Role | Key Deliverables Across Phases 1–3 |
+| :--- | :--- | :--- | :--- |
+| **Ajayi Abiola Ifeoluwa** | `@abiolaif` | Data Architecture, Security & Cloud Delivery Lead | Phase 1 3NF schema (`sql/schema.sql`), Docker Compose setup, deterministic ingestion (`src/ingest.py`); Phase 2 `dbt` star-schema marts (`dbt/models/*`), CI workflow (`.github/workflows/ci.yml`), and Phase 2 report (`docs/phase2_report.md`); Phase 3 least-privilege read-only role (`sql/readonly_role.sql`), TLS pooled connection layer (`app/config.py`, `app/db.py`), Neon + Render Free deployment, and final release freeze (`v1.0-phase3`). |
+| **Varshitha Gangadi** | `@Varshareddy016` | Data Quality, Analytical SQL & Test Engineering Lead | Phase 1/2 Python verification & idempotency fingerprinting (`src/verify.py`, `run1_evidence.json`, `run2_evidence.json`); Phase 2 24 automated `dbt` tests (`_marts.yml`, `dbt/tests/*`), CI fixture & deliberate failure demo (`scripts/generate_ci_fixture.py`, `scripts/test_dbt_failure_demo.sh`), analytical SQL & `EXPLAIN (ANALYZE, BUFFERS)` benchmark (`sql/analytics.sql`, `sql/explain_benchmark.sql`, `scripts/run_explain_benchmark.py`); Phase 3 `pytest` API/security suite & Render blueprint (`tests/test_api.py`, `render.yaml`). |
+| **Anvesh Sadam** | `@find-me1` | FastAPI Analytical Service & Integration Lead | Phase 3 FastAPI analytical REST endpoints, bound SQL parameters, Pydantic response/validation schemas, and secret-safe error handlers (`app/main.py`, `app/schemas.py`), plus cross-phase SQL verification (`sql/verify.sql`), end-to-end Swagger UI validation, and integration testing across Phases 1–3. |
+
+## 10. AI Usage Disclosure
+
+In accordance with course academic integrity guidelines, the team discloses the following use of AI tools during Phases 1–3:
+
+* **Tools Used:** Google Gemini / LLM coding assistants.
+* **Scope of Assistance:** Used as a collaborative engineering assistant to help structure boilerplate for `dbt` model/test YAML configurations, FastAPI Pydantic schemas, SQLFluff formatting rules, and documentation outlines.
+* **Human Verification & Ownership:** Every SQL query, schema constraint, `dbt` test, Python module, security permission (`olist_reader`), CI workflow, and live Neon/Render deployment was reviewed, executed, debugged, and verified end-to-end by the team members listed above.
+</file>
+
+<file path="pyproject.toml">
+[project]
+name = "olist-commerce-analytics"
+version = "0.1.0"
+description = "End-to-end Olist retail relational warehouse, dbt marts, and analytics pipeline"
+readme = "README.md"
+authors = [
+    { name = "biola.dev", email = "biola.dev@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "dbt-postgres>=1.11.0",
+    "fastapi>=0.168.0",
+    "httpx>=0.29.0",
+    "pandas>=3.1.1",
+    "psycopg2-binary>=2.9.13",
+    "pydantic-settings>=2.16.4",
+    "pytest>=9.2.0",
+    "python-dotenv>=1.2.4",
+    "sqlalchemy>=2.1.8",
+    "sqlfluff>=4.5.0",
+    "uvicorn[standard]>=0.56.0",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+</file>
+
+</files>
